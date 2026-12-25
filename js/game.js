@@ -43,7 +43,6 @@
             <div class="player-name">${escapeHtml(player)}</div>
             <input
               type="text"
-              inputmode="numeric"
               class="score-input"
               data-player-index="${index}"
               value="${score}"
