@@ -1,0 +1,69 @@
+/* =========================================================
+   TELA PRINCIPAL (PÓS-INTRODUÇÃO: 2 BOTÕES)
+   ========================================================= */
+#home-screen.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-h) - 96px);
+}
+
+.home-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.home-suits {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.suit-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+}
+
+.suit-dot--green { background: var(--blitz-green); }
+.suit-dot--blue { background: var(--blitz-blue); }
+.suit-dot--red { background: var(--blitz-red); }
+.suit-dot--yellow { background: var(--blitz-yellow); }
+
+.home-title {
+  font-family: "Baloo 2", cursive;
+  font-size: clamp(1.5rem, 4.5vw, 1.95rem);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.home-subtitle {
+  margin: 10px auto 28px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 340px;
+}
+
+.home-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+  .home-card {
+    padding: 28px 20px;
+  }
+}

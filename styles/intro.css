@@ -1,0 +1,160 @@
+/* =========================================================
+   TELA DE INTRODUÇÃO + CARTAS ESTILO DUTCH BLITZ (2D)
+   ========================================================= */
+:root {
+  --card-w: 112px;
+  --card-h: 158px;
+}
+
+/* Oculta completamente a introdução ao navegar para outras telas */
+body.is-subpage .intro-stage,
+body.is-subpage .intro-spacer {
+  display: none !important;
+}
+
+.intro-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #ffffff 42%, #f2f5f9 100%);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.intro-stage__cards {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.intro-stage__center {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 0 24px;
+  max-width: 520px;
+  will-change: transform, opacity;
+}
+
+.intro-stage__logo {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 12px;
+  filter: drop-shadow(0 12px 22px rgba(27, 34, 44, 0.14));
+}
+
+.intro-stage__logo svg,
+.intro-stage__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.intro-stage__title {
+  font-family: "Fredoka", "Baloo 2", sans-serif;
+  font-size: clamp(2.3rem, 5.5vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.intro-stage__subtitle {
+  margin: 10px auto 0;
+  font-size: clamp(0.95rem, 1.6vw, 1.12rem);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 400px;
+}
+
+.intro-scroll-hint {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #7b8494;
+  font-size: 0.84rem;
+  font-weight: 700;
+  will-change: transform, opacity;
+}
+
+.intro-scroll-hint__arrow {
+  width: 20px;
+  height: 20px;
+  animation: introBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes introBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.intro-spacer {
+  height: var(--intro-scroll-distance);
+}
+
+/* =========================================================
+   CARTAS DUTCH BLITZ (FRENTE E VERSO)
+   ========================================================= */
+.db-card {
+  position: absolute;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin-left: calc(var(--card-w) / -2);
+  margin-top: calc(var(--card-h) / -2);
+  border-radius: 12px;
+  border: 2px solid #1b222c;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  user-select: none;
+  background: #ffffff;
+  will-change: transform, opacity;
+}
+
+.db-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.db-card__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Responsividade Tablet e Mobile */
+@media (max-width: 1024px) {
+  :root {
+    --card-w: 92px;
+    --card-h: 130px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --card-w: 76px;
+    --card-h: 108px;
+    --intro-scroll-distance: 100vh;
+  }
+
+  .intro-stage__logo {
+    width: 100px;
+    height: 100px;
+  }
+}

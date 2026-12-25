@@ -1,0 +1,72 @@
+/* =========================================================
+   TELA DE HISTÓRICO DE PARTIDAS
+   ========================================================= */
+.empty-state {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  background: var(--bg-soft);
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+}
+
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--bg-soft);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.history-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 0 var(--border-strong);
+}
+
+.history-date {
+  font-family: "Baloo 2", cursive;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.history-meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.history-winner {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--blitz-yellow);
+  border: 1.5px solid var(--border-strong);
+  font-family: "Baloo 2", cursive;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .history-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
