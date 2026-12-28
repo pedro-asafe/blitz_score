@@ -21,7 +21,7 @@
     green:  { bg: "#2f8f46", accent: "#226f35" },
     blue:   { bg: "#1f7cc4", accent: "#165c94" },
     red:    { bg: "#dc4a38", accent: "#b03425" },
-    yellow: { bg: "#f2cc39", accent: "#cfa819" }
+    yellow: { bg: "#f2cc39", accent: "#cfa819" },
   };
 
   // Para usar imagens próprias depois, basta preencher imageUrl em cada carta
@@ -127,7 +127,7 @@
               (deg) => `
             <g transform="rotate(${deg})">
               <line x1="0" y1="-8" x2="0" y2="-28" stroke="${strokeDark}" stroke-width="1.5" />
-              <circle cx="0" cy="-29" r="3.4" fill="${isLight ? "#181c22" : palette.accent}" />
+              <circle cx="0" cy="-29" r="3.4" fill="#181c22" />
             </g>
           `
             )
@@ -142,6 +142,7 @@
   function createDutchBlitzBackSVG(card) {
     const palette = SUIT_COLORS[card.color] || SUIT_COLORS.blue;
     const strokeDark = "#181c22";
+    const isPlow = card.symbol === "plow";
 
     const symbols = {
       carriage: `
@@ -174,26 +175,17 @@
     return `
       <svg class="db-card__svg" viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect width="120" height="170" fill="#fdfbf5" />
-        <rect x="8" y="8" width="104" height="154" rx="8" fill="none" stroke="${palette.bg}" stroke-width="4.5" />
-        <rect x="15" y="15" width="90" height="140" rx="5" fill="none" stroke="${strokeDark}" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.55" />
-
-        <!-- Cantoneiras florais -->
-        <circle cx="24" cy="24" r="4" fill="${palette.bg}" />
-        <circle cx="96" cy="24" r="4" fill="${palette.bg}" />
-        <circle cx="24" cy="146" r="4" fill="${palette.bg}" />
-        <circle cx="96" cy="146" r="4" fill="${palette.bg}" />
 
         <!-- Medalhão central do verso -->
-        <circle cx="60" cy="85" r="34" fill="#ffffff" stroke="${palette.bg}" stroke-width="3" />
-        <g transform="translate(60 85)">
-          ${emblem}
+        <g transform="${isPlow ? 'translate(60 73) scale(1.3)' : 'translate(60 85) scale(1.3)'}">
+        ${emblem}
         </g>
 
         <text x="60" y="38" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5" fill="${strokeDark}">
-          BLITZ!
+          BLITZ
         </text>
         <text x="60" y="38" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5" fill="${strokeDark}" transform="rotate(180 60 85)">
-          BLITZ!
+          BLITZ
         </text>
       </svg>
     `;
