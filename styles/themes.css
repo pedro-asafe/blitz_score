@@ -543,9 +543,14 @@ body[data-theme="dark"] .full-table {
   border-color: #465772;
 }
 
-body[data-theme="dark"] .progress-dot {
+:where(body[data-theme="dark"]) .progress-dot {
   background: #2b3648;
-  border-color: #536682;
+  border-color: #ffffff;
+}
+
+body[data-theme="dark"] .player-dot {
+  background: #2b3648;
+  border-color: #ffffff;
 }
 
 body[data-theme="dark"] .keypad-progress-pill {

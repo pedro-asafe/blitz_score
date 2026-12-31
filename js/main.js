@@ -4,8 +4,8 @@
   document.addEventListener("DOMContentLoaded", () => {
     const app = window.BlitzApp;
 
-    app.intro.init();
     app.settings.init();
+    app.intro.init();
     if (app.wakeLock) app.wakeLock.init();
     app.keypad.init();
     app.setup.init();

@@ -447,6 +447,45 @@
     }
   }
 
+  function persistSettings() {
+    const storage = window.BlitzApp.storage;
+    if (!storage || !storage.saveSettings) return;
+    storage.saveSettings(window.BlitzApp.state.settings);
+  }
+
+  function loadPersistedSettings() {
+    const storage = window.BlitzApp.storage;
+    if (!storage || !storage.loadSettings) return;
+
+    const saved = storage.loadSettings();
+    if (!saved) return;
+
+    const { settings } = window.BlitzApp.state;
+    let needsCleanup = false;
+
+    SETTINGS_SCHEMA.forEach((section) => {
+      section.items.forEach((item) => {
+        if (item.disabled) return;
+
+        const candidate = saved[item.key];
+        if (candidate === undefined) return;
+
+        const isValidOption = item.options.some((opt) => opt.value === candidate);
+        if (isValidOption) {
+          settings[item.key] = candidate;
+        } else {
+          // Valor antigo ou inválido (ex.: "number" removido) -> ignora e limpa depois
+          needsCleanup = true;
+        }
+      });
+    });
+
+    if (needsCleanup) {
+      persistSettings();
+    }
+  }
+
+
   /* =========================================================
      3. RENDERIZAÇÃO E INTERAÇÃO
      ========================================================= */
@@ -647,6 +686,7 @@
 
     window.BlitzApp.state.settings[key] = newValue;
     updateItemUI(key);
+    persistSettings();
 
     if (key === "visualTheme" || key === "cardAnimation") {
       applyAppearance();
@@ -701,6 +741,7 @@
     });
     updateHomeModePill();
     applyAppearance();
+    persistSettings();
     if (window.BlitzApp.wakeLock && window.BlitzApp.wakeLock.sync) {
       window.BlitzApp.wakeLock.sync();
     }
@@ -713,6 +754,7 @@
   }
 
   function saveAndExit() {
+    persistSettings();
     updateHomeModePill();
 
     if (returnScreenId === "game-screen") {
@@ -736,6 +778,8 @@
         }
       });
     });
+
+    loadPersistedSettings();
 
     render();
     updateHomeModePill();

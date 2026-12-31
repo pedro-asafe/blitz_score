@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favion.svg"/>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2" />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- CSS separado por função -->
@@ -23,6 +23,29 @@
   <link rel="stylesheet" href="styles/themes.css" />
 </head>
 <body>
+
+  <script>
+    (() => {
+      try {
+        const raw = localStorage.getItem("blitz_score_settings_v1");
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || typeof saved !== "object") return;
+
+        const validThemes = ["paper", "green", "dark"];
+        if (validThemes.includes(saved.visualTheme)) {
+          document.body.setAttribute("data-theme", saved.visualTheme);
+        }
+
+        const validAnims = ["full", "soft", "off"];
+        if (validAnims.includes(saved.cardAnimation)) {
+          document.body.setAttribute("data-card-anim", saved.cardAnimation);
+        }
+      } catch (_err) {
+        // Ignora se o navegador bloquear localStorage ou houver JSON inválido
+      }
+    })();
+  </script>
 
   <!-- HEADER GLOBAL (na tela principal: só logo e nome; em jogo: exibe o round) -->
   <header class="app-header" id="app-header" aria-hidden="true">
@@ -355,6 +378,7 @@
 
   <!-- JS separado por função (carregado em ordem com defer) -->
   <script src="js/state.js" defer></script>
+  <script src="js/storage.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/intro.js" defer></script>
   <script src="js/wakelock.js" defer></script>
