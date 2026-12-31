@@ -17,7 +17,14 @@
   };
 
   function openConfig() {
+    const { state } = window.BlitzApp;
     window.BlitzApp.resetGameState();
+
+    const prefRounds = state.settings.defaultRounds;
+    if (els.roundsCount && ["3", "4", "5"].includes(prefRounds)) {
+      els.roundsCount.value = prefRounds;
+    }
+
     window.BlitzApp.nav.showScreen("setup-config-screen");
   }
 

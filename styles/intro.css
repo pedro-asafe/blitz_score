@@ -158,3 +158,33 @@ body.is-subpage .intro-spacer {
     height: 100px;
   }
 }
+
+/* =========================================================
+   ETAPA 3: MODOS DE ANIMAÇÃO DAS CARTAS (SUAVE / DESLIGADA)
+   ========================================================= */
+body[data-card-anim="soft"] {
+  --intro-scroll-distance: 68vh;
+}
+
+@media (max-width: 767px) {
+  body[data-card-anim="soft"] {
+    --intro-scroll-distance: 60vh;
+  }
+}
+
+/* Quando desligada, abre direto na Home com o header já visível */
+body[data-card-anim="off"] .intro-stage,
+body[data-card-anim="off"] .intro-spacer {
+  display: none !important;
+}
+
+body[data-card-anim="off"] .app-header {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  pointer-events: auto !important;
+}
+
+body[data-card-anim="off"] .app-container {
+  opacity: 1 !important;
+  transform: none !important;
+}

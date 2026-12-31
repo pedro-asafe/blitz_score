@@ -1,0 +1,331 @@
+/* =========================================================
+   POP-UP DO TECLADO NUMÉRICO VIRTUAL (FUNDO BORRADO)
+   ========================================================= */
+body.keypad-open {
+  overflow: hidden;
+}
+
+.keypad-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(27, 34, 44, 0.44);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.keypad-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.keypad-modal {
+  width: 100%;
+  max-width: 360px;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  border-radius: 24px;
+  padding: 20px 18px 18px;
+  box-shadow: 0 24px 56px rgba(27, 34, 44, 0.28);
+  transform: translateY(16px) scale(0.96);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.keypad-backdrop.is-open .keypad-modal {
+  transform: translateY(0) scale(1);
+}
+
+.keypad-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.keypad-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.keypad-progress-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1.5px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.keypad-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.keypad-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  opacity: 0.32;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.keypad-dot.is-current {
+  opacity: 1;
+  transform: scale(1.28);
+}
+
+.keypad-player-name {
+  font-family: "Baloo 2", cursive;
+  font-size: 1.58rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.keypad-swap {
+  animation: keypadSwap 0.18s ease-out;
+}
+
+@keyframes keypadSwap {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.keypad-display {
+  width: 100%;
+  min-height: 68px;
+  padding: 10px 18px;
+  margin-bottom: 10px;
+  border-radius: 16px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.keypad-display__value {
+  font-family: "Baloo 2", cursive;
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+}
+
+.keypad-display__value.is-positive {
+  color: var(--blitz-green);
+}
+
+.keypad-display__value.is-negative {
+  color: var(--blitz-red);
+}
+
+.keypad-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.9rem;
+  margin-left: 3px;
+  border-radius: 2px;
+  background: var(--blitz-blue);
+  animation: keypadBlink 1s steps(1, end) infinite;
+}
+
+@keyframes keypadBlink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+.keypad-aux-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.keypad-pc-hint {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.keypad-clear-btn {
+  padding: 5px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.keypad-clear-btn:hover {
+  background: #fee2e2;
+  color: var(--blitz-red);
+  border-color: #fecaca;
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+  touch-action: manipulation;
+}
+
+.key-btn {
+  min-height: 56px;
+  border-radius: 15px;
+  border: 2px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--border-strong);
+  font-family: "Baloo 2", cursive;
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.key-btn:hover {
+  background: #f8fafc;
+}
+
+.key-btn:active,
+.key-btn.is-pressed {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border-strong);
+  background: #eef4fb;
+}
+
+.key-btn--minus {
+  background: #fff7ed;
+  color: var(--blitz-red);
+  font-size: 1.25rem;
+}
+
+.key-btn--minus.is-active {
+  background: var(--blitz-red);
+  color: #ffffff;
+}
+
+.key-btn--backspace {
+  background: #f1f5f9;
+  font-size: 1.3rem;
+}
+
+.keypad-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 10px;
+}
+
+.keypad-actions .btn {
+  min-height: 50px;
+  font-size: 1rem;
+  padding: 10px 14px;
+}
+
+/* Estados de Aviso / Bloqueio no Teclado Virtual */
+.keypad-display.is-warning {
+  border-color: #d97706;
+  background: #fffbeb;
+}
+
+.keypad-display.is-blocked {
+  border-color: var(--blitz-red);
+  background: #fef2f2;
+}
+
+.keypad-display.is-shaking {
+  animation: keypadShake 0.28s ease-in-out;
+}
+
+@keyframes keypadShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+
+.keypad-warning {
+  margin: -2px 0 10px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.keypad-warning[hidden] {
+  display: none;
+}
+
+.keypad-warning--warn {
+  background: #fef3c7;
+  border: 1.5px solid #f59e0b;
+  color: #92400e;
+}
+
+.keypad-warning--block {
+  background: #fee2e2;
+  border: 1.5px solid var(--blitz-red);
+  color: #991b1b;
+}
+
+.keypad-actions .btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 2px 0 var(--border-strong);
+}
+
+@media (max-width: 520px) {
+  .keypad-modal {
+    padding: 18px 14px 16px;
+  }
+
+  .key-btn {
+    min-height: 52px;
+    font-size: 1.4rem;
+  }
+
+  .keypad-pc-hint {
+    display: none;
+  }
+
+  .keypad-aux-row {
+    justify-content: flex-end;
+  }
+}

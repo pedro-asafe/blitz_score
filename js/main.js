@@ -5,13 +5,16 @@
     const app = window.BlitzApp;
 
     app.intro.init();
+    app.settings.init();
+    if (app.wakeLock) app.wakeLock.init();
+    app.keypad.init();
     app.setup.init();
     app.game.init();
     app.history.init();
 
-    // Botões da tela principal (Home)
     const btnNewGame = document.getElementById("btn-new-game");
     const btnHistory = document.getElementById("btn-history");
+    const btnSettings = document.getElementById("btn-settings");
     const headerHomeBtn = document.getElementById("header-home-btn");
 
     if (btnNewGame) {
@@ -22,8 +25,14 @@
       btnHistory.addEventListener("click", () => app.history.openScreen());
     }
 
+    if (btnSettings) {
+      btnSettings.addEventListener("click", () => app.settings.openScreen("home-screen"));
+    }
+
     if (headerHomeBtn) {
-      headerHomeBtn.addEventListener("click", () => app.nav.showHome(true));
+      headerHomeBtn.addEventListener("click", () => {
+        app.game.requestExitToHome();
+      });
     }
 
     // Fechar modais com Escape
@@ -31,6 +40,7 @@
       if (e.key === "Escape") {
         app.history.closeModal();
         app.game.closeFullTableModal();
+        app.game.closeExitModal();
       }
     });
   });

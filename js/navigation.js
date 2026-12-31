@@ -7,7 +7,8 @@
     header: document.getElementById("app-header"),
     roundBadge: document.getElementById("header-round-badge"),
     spacer: document.getElementById("intro-spacer"),
-    appContainer: document.getElementById("app-container")
+    appContainer: document.getElementById("app-container"),
+    settingsSaveBtn: document.getElementById("header-settings-save")
   };
 
   function updateRoundBadge(currentRound, totalRounds) {
@@ -29,6 +30,7 @@
 
     const isHome = screenId === "home-screen";
     const isGame = screenId === "game-screen";
+    const isSettings = screenId === "settings-screen";
 
     // Oculta a introdução fora da tela principal
     document.body.classList.toggle("is-subpage", !isHome);
@@ -38,9 +40,16 @@
       els.roundBadge.hidden = !isGame;
     }
 
+    if (els.settingsSaveBtn) {
+      els.settingsSaveBtn.hidden = !isSettings;
+    }
+
     if (isHome) {
-      if (skipIntro && els.spacer) {
-        // Volta direto para os botões da tela principal (ainda permitindo rolar para cima para rever a intro)
+      const animOff = window.BlitzApp.state.settings.cardAnimation === "off";
+
+      if (animOff) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else if (skipIntro && els.spacer) {
         window.scrollTo({ top: els.spacer.offsetHeight, behavior: "instant" });
       } else {
         window.scrollTo({ top: 0, behavior: "instant" });
@@ -59,6 +68,11 @@
         els.header.setAttribute("aria-hidden", "false");
       }
       window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    // Ativa ou libera o Wake Lock conforme a tela exibida
+    if (window.BlitzApp.wakeLock && window.BlitzApp.wakeLock.sync) {
+      window.BlitzApp.wakeLock.sync();
     }
   }
 

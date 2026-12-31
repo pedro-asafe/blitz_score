@@ -1,0 +1,411 @@
+/* =========================================================
+   TELA DE CONFIGURAÇÕES (SELETORES HORIZONTAIS + SELECT)
+   ========================================================= */
+.settings-head {
+  margin-bottom: 18px;
+}
+
+.settings-head__title {
+  margin-bottom: 6px;
+}
+
+.settings-head__hint {
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.settings-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.settings-section {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-soft);
+}
+
+.settings-section__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 6px;
+  border-bottom: 1.5px solid #edf1f7;
+}
+
+.settings-section__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border-strong);
+}
+
+.settings-section__icon--green {
+  background: rgba(47, 143, 70, 0.12);
+  color: var(--blitz-green);
+}
+
+.settings-section__icon--blue {
+  background: rgba(31, 124, 196, 0.12);
+  color: var(--blitz-blue);
+}
+
+.settings-section__icon--red {
+  background: rgba(220, 74, 56, 0.12);
+  color: var(--blitz-red);
+}
+
+.settings-section__icon--yellow {
+  background: rgba(242, 204, 57, 0.24);
+  color: #8f7006;
+}
+
+.settings-section__title {
+  font-family: "Baloo 2", cursive;
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+/* Lista de itens */
+.setting-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.setting-item {
+  padding: 14px 8px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.setting-item + .setting-item {
+  border-top: 1px solid #edf1f7;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.setting-item:focus-within {
+  background: #f9fbfe;
+  border-color: #cfe0f5;
+  border-radius: 14px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.setting-label-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.setting-label {
+  display: block;
+  font-family: "Baloo 2", cursive;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.setting-desc {
+  margin-top: 9px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border-left: 3px solid var(--blitz-blue);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--muted);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+/* Seletor Horizontal (< [Valor + Barrinhas] >) */
+.stepper {
+  width: 268px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: stretch;
+  background: #ffffff;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 3px 0 var(--border-strong);
+  overflow: hidden;
+  outline: none;
+}
+
+.stepper:focus-visible {
+  box-shadow: 0 0 0 3px rgba(31, 124, 196, 0.25), 0 3px 0 var(--border-strong);
+}
+
+.stepper__btn {
+  min-height: 48px;
+  border: none;
+  background: var(--bg-soft);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.stepper__btn:hover {
+  background: #e9f2fc;
+  color: var(--blitz-blue);
+}
+
+.stepper__btn:active {
+  background: var(--blitz-blue);
+  color: #ffffff;
+}
+
+.stepper__btn--prev {
+  border-right: 1.5px solid var(--border);
+}
+
+.stepper__btn--next {
+  border-left: 1.5px solid var(--border);
+}
+
+.stepper__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px 7px;
+  gap: 6px;
+  min-width: 0;
+  user-select: none;
+}
+
+.stepper__value {
+  font-family: "Baloo 2", cursive;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.stepper__bars {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stepper__bar {
+  flex: 1;
+  height: 5px;
+  border: none;
+  border-radius: 999px;
+  background: #dce3ee;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.14s ease;
+}
+
+.stepper__bar:hover {
+  background: #b7c6db;
+  transform: scaleY(1.25);
+}
+
+.stepper__bar.is-active {
+  background: var(--blitz-blue);
+}
+
+.stepper__bar.is-active--green {
+  background: var(--blitz-green);
+}
+
+.stepper__bar.is-active--red {
+  background: var(--blitz-red);
+}
+
+.stepper__bar.is-active--yellow {
+  background: #c79f10;
+}
+
+/* Seletor <select> (Idioma) com a mesma estética */
+.setting-select-wrap {
+  position: relative;
+  width: 268px;
+  flex-shrink: 0;
+}
+
+.setting-select {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 40px 10px 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #ffffff;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 3px 0 var(--border-strong);
+  font-family: "Baloo 2", cursive;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+}
+
+.setting-select:focus-visible {
+  box-shadow: 0 0 0 3px rgba(31, 124, 196, 0.25), 0 3px 0 var(--border-strong);
+}
+
+.setting-select-chevron {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--ink);
+  display: inline-flex;
+}
+
+/* Rodapé de ações */
+.settings-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 340px;
+  margin: 24px auto 0;
+}
+
+/* Toast discreto */
+.app-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 14px);
+  z-index: 1200;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+  max-width: calc(100vw - 32px);
+  box-shadow: 0 12px 26px rgba(27, 34, 44, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.app-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Linha do título com selo (Em breve / Em teste) */
+.setting-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.setting-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.setting-badge--soon {
+  background: #eef2f7;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.setting-badge--test {
+  background: rgba(242, 204, 57, 0.25);
+  border: 1px solid var(--blitz-yellow-dark);
+  color: #7c6105;
+}
+
+/* Item desabilitado (opções futuras) */
+.setting-item.is-disabled {
+  opacity: 0.65;
+}
+
+.setting-item.is-disabled .stepper,
+.setting-item.is-disabled .setting-select {
+  background: var(--bg-soft);
+  border-color: #c5cedb;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.setting-item.is-disabled .stepper__btn,
+.setting-item.is-disabled .stepper__bar {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.setting-item.is-disabled .setting-desc {
+  border-left-color: #b7c2d1;
+}
+
+/* Mobile: seletor quebra para a linha de baixo ocupando 100% */
+@media (max-width: 640px) {
+  .settings-section {
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+
+  .setting-item {
+    padding: 14px 2px;
+  }
+
+  .setting-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .stepper {
+    width: 100%;
+    grid-template-columns: 48px 1fr 48px;
+  }
+
+  .setting-select-wrap {
+    width: 100%;
+  }
+
+  .setting-desc {
+    min-height: 50px;
+  }
+}

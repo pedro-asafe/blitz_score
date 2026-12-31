@@ -1,0 +1,435 @@
+/* =========================================================
+   TEMAS VISUAIS DO BLITZ! SCORE
+   Ativados via body[data-theme="paper" | "green" | "dark"]
+   ========================================================= */
+
+/* Transição suave apenas na troca de cores principais */
+body,
+.app-header,
+.panel,
+.home-card,
+.settings-section,
+.modal-content,
+.keypad-modal {
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+/* =========================================================
+   1. PAPEL SUAVE (CREME / LEITURA CONFORTÁVEL)
+   ========================================================= */
+body[data-theme="paper"] {
+  --bg-page: #faf5ea;
+  --bg-soft: #efe7d7;
+  --surface: #fffdf8;
+  --ink: #25201a;
+  --muted: #6c6358;
+  --border: #dfd5c2;
+  --border-strong: #25201a;
+  --shadow-soft: 0 12px 28px rgba(56, 44, 26, 0.08);
+}
+
+body[data-theme="paper"] .app-header {
+  background: rgba(255, 252, 244, 0.92);
+}
+
+body[data-theme="paper"] .intro-stage {
+  background: radial-gradient(circle at 50% 45%, #fdfaf2 42%, #efe6d4 100%);
+}
+
+body[data-theme="paper"] .intro-scroll-hint {
+  color: #7c7163;
+}
+
+body[data-theme="paper"] .btn-outline,
+body[data-theme="paper"] .input-field,
+body[data-theme="paper"] .stepper,
+body[data-theme="paper"] .setting-select,
+body[data-theme="paper"] .score-trigger,
+body[data-theme="paper"] .score-input,
+body[data-theme="paper"] .score-input-group,
+body[data-theme="paper"] .btn-inline-link,
+body[data-theme="paper"] .modal-content,
+body[data-theme="paper"] .key-btn,
+body[data-theme="paper"] .keypad-clear-btn {
+  background: #fffdf8;
+}
+
+body[data-theme="paper"] .btn-outline:hover,
+body[data-theme="paper"] .btn-inline-link:hover,
+body[data-theme="paper"] .key-btn:hover {
+  background: #f5eee0;
+}
+
+body[data-theme="paper"] .settings-section__header,
+body[data-theme="paper"] .setting-item + .setting-item {
+  border-color: #ebe2d2;
+}
+
+body[data-theme="paper"] .setting-item:focus-within {
+  background: #faf5e9;
+  border-color: #d6c8ae;
+}
+
+body[data-theme="paper"] .game-mode-info {
+  background: #f3ecdd;
+  border-color: #dcd0b8;
+}
+
+body[data-theme="paper"] .keypad-progress-pill,
+body[data-theme="paper"] .setting-badge--soon {
+  background: #efe7d7;
+}
+
+body[data-theme="paper"] .key-btn--backspace {
+  background: #efe7d7;
+}
+
+body[data-theme="paper"] .stepper__bar {
+  background: #dfd5c2;
+}
+
+/* =========================================================
+   2. VERDE MESA (FELTRO DE MESA DE CARTAS)
+   ========================================================= */
+body[data-theme="green"] {
+  --bg-page: #1f6942;
+  --bg-soft: #eef4f0;
+  --surface: #fbfcf9;
+  --ink: #16241c;
+  --muted: #4f6356;
+  --border: #cfe0d5;
+  --border-strong: #102016;
+  --shadow-soft: 0 16px 36px rgba(6, 26, 15, 0.34);
+  background: radial-gradient(circle at 50% 30%, #237449 0%, #165132 58%, #0e3822 100%);
+}
+
+/* Cabeçalho estilo borda da mesa */
+body[data-theme="green"] .app-header {
+  background: rgba(13, 49, 30, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+
+body[data-theme="green"] .app-header__name {
+  color: #ffffff;
+}
+
+/* Palco da introdução sobre o feltro verde */
+body[data-theme="green"] .intro-stage {
+  background: radial-gradient(circle at 50% 45%, #24784b 0%, #165233 58%, #0d3620 100%);
+}
+
+body[data-theme="green"] .intro-stage__title {
+  color: #ffffff;
+  text-shadow: 0 4px 16px rgba(7, 26, 16, 0.35);
+}
+
+body[data-theme="green"] .intro-stage__subtitle {
+  color: #d4ecdd;
+}
+
+body[data-theme="green"] .intro-scroll-hint {
+  color: #c5e3d1;
+}
+
+/* Textos da tela de configurações que ficam direto sobre o feltro */
+body[data-theme="green"] .settings-head__title {
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(7, 26, 16, 0.25);
+}
+
+body[data-theme="green"] .settings-head__hint {
+  color: #cfe8d9;
+}
+
+/* Painéis e cards bem legíveis sobre o feltro */
+body[data-theme="green"] .panel,
+body[data-theme="green"] .home-card,
+body[data-theme="green"] .settings-section {
+  border-color: #102016;
+}
+
+body[data-theme="green"] .game-mode-info {
+  background: #e9f5ee;
+  border-color: #bddac8;
+}
+
+/* Botões do rodapé das configurações sobre o feltro */
+body[data-theme="green"] .settings-footer .btn-outline {
+  background: #fbfcf9;
+  color: var(--ink);
+}
+
+body[data-theme="green"] .settings-footer .btn-outline:hover {
+  background: #eaf3ed;
+}
+
+body[data-theme="green"] .app-toast {
+  background: #0b2416;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+}
+
+/* =========================================================
+   3. ESCURO (GRAFITE NOTURNO COM CONTRASTE REFORÇADO)
+   ========================================================= */
+body[data-theme="dark"] {
+  --bg-page: #141a24;
+  --bg-soft: #1f2837;
+  --surface: #1a2230;
+  --ink: #f1f5f9;
+  --muted: #9aa7ba;
+  --border: #313e52;
+  --border-strong: #090d14;
+  --shadow-soft: 0 16px 36px rgba(0, 0, 0, 0.42);
+  background: radial-gradient(circle at 50% 25%, #192130 0%, #0e131b 100%);
+}
+
+body[data-theme="dark"] .app-header {
+  background: rgba(18, 24, 34, 0.92);
+  border-bottom-color: var(--border);
+}
+
+body[data-theme="dark"] .intro-stage {
+  background: radial-gradient(circle at 50% 45%, #1b2434 0%, #0e131b 100%);
+}
+
+body[data-theme="dark"] .intro-scroll-hint {
+  color: #8c9bb0;
+}
+
+/* Botões, inputs e superfícies secundárias no escuro */
+body[data-theme="dark"] .btn-outline,
+body[data-theme="dark"] .btn-inline-link,
+body[data-theme="dark"] .input-field,
+body[data-theme="dark"] .stepper,
+body[data-theme="dark"] .setting-select,
+body[data-theme="dark"] .score-trigger,
+body[data-theme="dark"] .score-input,
+body[data-theme="dark"] .score-input-group,
+body[data-theme="dark"] .key-btn,
+body[data-theme="dark"] .keypad-clear-btn {
+  background: #232e40;
+  color: var(--ink);
+  border-color: #465772;
+}
+
+body[data-theme="dark"] .btn-outline:hover,
+body[data-theme="dark"] .btn-inline-link:hover,
+body[data-theme="dark"] .key-btn:hover {
+  background: #2c3a50;
+}
+
+body[data-theme="dark"] .btn-outline,
+body[data-theme="dark"] .stepper,
+body[data-theme="dark"] .setting-select,
+body[data-theme="dark"] .score-trigger,
+body[data-theme="dark"] .key-btn {
+  box-shadow: 0 3px 0 #090d14;
+}
+
+body[data-theme="dark"] .btn-ghost {
+  color: #b4c0d2;
+  border-color: var(--border);
+}
+
+body[data-theme="dark"] .btn-ghost:hover {
+  background: #243044;
+  color: #ffffff;
+}
+
+/* Configurações no escuro */
+body[data-theme="dark"] .settings-section__header,
+body[data-theme="dark"] .setting-item + .setting-item {
+  border-color: #293548;
+}
+
+body[data-theme="dark"] .setting-item:focus-within {
+  background: #202a3b;
+  border-color: #3f5270;
+}
+
+body[data-theme="dark"] .settings-section__icon {
+  border-color: #465772;
+}
+
+body[data-theme="dark"] .settings-section__icon--yellow {
+  color: var(--blitz-yellow);
+}
+
+body[data-theme="dark"] .stepper__btn {
+  background: #1c2534;
+  color: var(--ink);
+  border-color: #313e52;
+}
+
+body[data-theme="dark"] .stepper__btn:hover {
+  background: #2a3a52;
+  color: #60a5fa;
+}
+
+body[data-theme="dark"] .stepper__bar {
+  background: #38475e;
+}
+
+body[data-theme="dark"] .setting-badge--soon {
+  background: #253042;
+  border-color: #3a4961;
+  color: #a9b6c9;
+}
+
+body[data-theme="dark"] .setting-badge--test {
+  background: rgba(242, 204, 57, 0.16);
+  border-color: rgba(242, 204, 57, 0.45);
+  color: #f6da6c;
+}
+
+body[data-theme="dark"] .setting-item.is-disabled .stepper,
+body[data-theme="dark"] .setting-item.is-disabled .setting-select {
+  background: #18202d;
+  border-color: #2d394c;
+}
+
+/* Tela de Jogo e Teclado no escuro */
+body[data-theme="dark"] .game-mode-info {
+  background: #1f2b3d;
+  border-color: #334866;
+}
+
+body[data-theme="dark"] .score-input-group .score-input {
+  border: none;
+  background: transparent;
+}
+
+body[data-theme="dark"] .sign-toggle-btn {
+  background: #362426;
+  border-right-color: #465772;
+  color: #f87171;
+}
+
+body[data-theme="dark"] .sign-toggle-btn.is-negative {
+  background: var(--blitz-red);
+  color: #ffffff;
+}
+
+body[data-theme="dark"] .score-trigger.is-positive,
+body[data-theme="dark"] .score-input.is-positive,
+body[data-theme="dark"] .keypad-display__value.is-positive {
+  color: #4ade80;
+}
+
+body[data-theme="dark"] .score-trigger.is-negative,
+body[data-theme="dark"] .score-input.is-negative,
+body[data-theme="dark"] .keypad-display__value.is-negative {
+  color: #f87171;
+}
+
+body[data-theme="dark"] .player-item.is-editing {
+  background: #2f2a1d;
+  border-color: #b5941c;
+}
+
+body[data-theme="dark"] .player-item.is-warning {
+  background: #2d2515;
+  border-color: #d97706;
+}
+
+body[data-theme="dark"] .player-item.is-blocked {
+  background: #331c20;
+  border-color: var(--blitz-red);
+}
+
+body[data-theme="dark"] .player-score-alert--warn {
+  color: #fbbf24;
+}
+
+body[data-theme="dark"] .player-score-alert--block {
+  color: #fca5a5;
+}
+
+/* Modais, Resultados, Histórico e Keypad no escuro */
+body[data-theme="dark"] .modal-content,
+body[data-theme="dark"] .keypad-modal {
+  background: var(--surface);
+  border-color: #465772;
+}
+
+body[data-theme="dark"] .leaderboard-item.first,
+body[data-theme="dark"] .history-winner,
+body[data-theme="dark"] .game-table td.total-cell {
+  color: #161b22;
+}
+
+body[data-theme="dark"] .leaderboard-item.first .leaderboard-rank,
+body[data-theme="dark"] .leaderboard-item.first .leaderboard-score {
+  color: #161b22;
+}
+
+body[data-theme="dark"] .game-table th,
+body[data-theme="dark"] .game-table td {
+  border-color: #3a4960;
+}
+
+body[data-theme="dark"] .full-table {
+  border-color: #465772;
+}
+
+body[data-theme="dark"] .progress-dot {
+  background: #2b3648;
+  border-color: #536682;
+}
+
+body[data-theme="dark"] .keypad-progress-pill {
+  background: #232e40;
+  border-color: #38475e;
+  color: #c2cede;
+}
+
+body[data-theme="dark"] .keypad-display {
+  border-color: #465772;
+  background: #141b27;
+}
+
+body[data-theme="dark"] .keypad-display.is-warning {
+  background: #2d2515;
+  border-color: #f59e0b;
+}
+
+body[data-theme="dark"] .keypad-display.is-blocked {
+  background: #331c20;
+  border-color: var(--blitz-red);
+}
+
+body[data-theme="dark"] .keypad-warning--warn {
+  background: #332712;
+  border-color: #d97706;
+  color: #fde68a;
+}
+
+body[data-theme="dark"] .keypad-warning--block {
+  background: #3b191e;
+  border-color: var(--blitz-red);
+  color: #fecaca;
+}
+
+body[data-theme="dark"] .key-btn--minus {
+  background: #362426;
+  color: #f87171;
+}
+
+body[data-theme="dark"] .key-btn--minus.is-active {
+  background: var(--blitz-red);
+  color: #ffffff;
+}
+
+body[data-theme="dark"] .key-btn--backspace {
+  background: #1e2838;
+}
+
+body[data-theme="dark"] .key-btn:active,
+body[data-theme="dark"] .key-btn.is-pressed {
+  background: #344560;
+}
+
+body[data-theme="dark"] .app-toast {
+  background: #f1f5f9;
+  color: #0f172a;
+}

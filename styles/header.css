@@ -85,6 +85,50 @@ body.is-subpage .app-header {
   box-shadow: 0 2px 0 var(--border-strong);
 }
 
+/* Botão "Salvar e Sair" exibido no header na tela de Configurações */
+.app-header__save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--blitz-green);
+  color: #ffffff;
+  border: 2px solid var(--border-strong);
+  font-family: "Baloo 2", cursive;
+  font-size: 0.94rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--border-strong);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.16s ease;
+}
+
+.app-header__save-btn:hover {
+  background: var(--blitz-green-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 var(--border-strong);
+}
+
+.app-header__save-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--border-strong);
+}
+
+.app-header__save-btn[hidden] {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .app-header__save-btn {
+    padding: 5px 11px;
+    font-size: 0.86rem;
+    gap: 5px;
+  }
+}
+
+
 @media (max-width: 480px) {
   .app-header__inner {
     padding: 0 14px;

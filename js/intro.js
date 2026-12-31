@@ -6,22 +6,37 @@
   /* =========================================================
      1. CONFIGURAÇÕES (TROCA FÁCIL DE LOGO, CARTAS E ANIMAÇÃO)
      ========================================================= */
-  const LOGO_IMAGE_URL = "/assets/img/logo.png";
+  const LOGO_IMAGE_URL = "/assets/logo.svg"; // Se estiver vazio, usa SVG interno
 
-  const ANIMATION_2D = {
-    travelX: 250,
-    travelY: 90,
-    spinDegrees: 78,
-    endScale: 0.74,
-    fadeStart: 0.24,
-    fadeEnd: 0.94
+  // Presets de animação 2D conforme a configuração "Animação das Cartas"
+  const ANIMATION_PRESETS = {
+    full: {
+      travelX: 250,
+      travelY: 90,
+      spinDegrees: 78,
+      endScale: 0.74,
+      fadeStart: 0.24,
+      fadeEnd: 0.94,
+      centerLiftY: 36,
+      centerScaleDrop: 0.08
+    },
+    soft: {
+      travelX: 110,
+      travelY: 36,
+      spinDegrees: 22,
+      endScale: 0.9,
+      fadeStart: 0.14,
+      fadeEnd: 0.84,
+      centerLiftY: 18,
+      centerScaleDrop: 0.04
+    }
   };
 
   const SUIT_COLORS = {
     green:  { bg: "#2f8f46", accent: "#226f35" },
     blue:   { bg: "#1f7cc4", accent: "#165c94" },
     red:    { bg: "#dc4a38", accent: "#b03425" },
-    yellow: { bg: "#f2cc39", accent: "#cfa819" },
+    yellow: { bg: "#f2cc39", accent: "#cfa819" }
   };
 
   // Para usar imagens próprias depois, basta preencher imageUrl em cada carta
@@ -76,7 +91,6 @@
   // Frente estilo Dutch Blitz: cor vibrante, medalhão circular com roseta de corações e números nos polos
   function createDutchBlitzFrontSVG(card) {
     const palette = SUIT_COLORS[card.color] || SUIT_COLORS.green;
-    const isLight = card.color === "yellow";
     const strokeDark = "#181c22";
 
     return `
@@ -138,7 +152,7 @@
     `;
   }
 
-  // Verso estilo Dutch Blitz: fundo claro, moldura colorida e emblema clássico dos 4 decks
+  // Verso estilo Dutch Blitz: fundo claro e emblema clássico dos 4 decks
   function createDutchBlitzBackSVG(card) {
     const palette = SUIT_COLORS[card.color] || SUIT_COLORS.blue;
     const strokeDark = "#181c22";
@@ -177,8 +191,8 @@
         <rect width="120" height="170" fill="#fdfbf5" />
 
         <!-- Medalhão central do verso -->
-        <g transform="${isPlow ? 'translate(60 73) scale(1.3)' : 'translate(60 85) scale(1.3)'}">
-        ${emblem}
+        <g transform="${isPlow ? "translate(60 73) scale(1.3)" : "translate(60 85) scale(1.3)"}">
+          ${emblem}
         </g>
 
         <text x="60" y="38" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5" fill="${strokeDark}">
@@ -226,7 +240,37 @@
   }
 
   /* =========================================================
-     3. POSICIONAMENTO RESPONSIVO E ANIMAÇÃO 2D NO SCROLL
+     3. MODO DE ANIMAÇÃO (COMPLETA / SUAVE / DESLIGADA)
+     ========================================================= */
+  function getAnimationMode() {
+    const state = window.BlitzApp.state;
+    return (state && state.settings && state.settings.cardAnimation) || "full";
+  }
+
+  function applyAnimationMode() {
+    const mode = getAnimationMode();
+    document.body.setAttribute("data-card-anim", mode);
+
+    if (mode === "off") {
+      if (els.header) {
+        els.header.style.opacity = "1";
+        els.header.style.transform = "translateY(0)";
+        els.header.style.pointerEvents = "auto";
+        els.header.setAttribute("aria-hidden", "false");
+      }
+      if (els.appContainer) {
+        els.appContainer.style.opacity = "1";
+        els.appContainer.style.transform = "none";
+      }
+      return;
+    }
+
+    applyBasePositions();
+    updateScrollAnimation();
+  }
+
+  /* =========================================================
+     4. POSICIONAMENTO RESPONSIVO E ANIMAÇÃO 2D NO SCROLL
      ========================================================= */
   const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 
@@ -259,13 +303,15 @@
   function updateScrollAnimation() {
     ticking = false;
 
-    // Se estiver em outra tela (setup, jogo, histórico, resultados), não anima a intro
-    if (document.body.classList.contains("is-subpage")) {
+    // Se a animação estiver desligada ou em outra tela (setup, jogo, histórico, resultados), não anima a intro
+    const mode = getAnimationMode();
+    if (mode === "off" || document.body.classList.contains("is-subpage")) {
       return;
     }
 
     if (!els.stage || !els.spacer) return;
 
+    const preset = ANIMATION_PRESETS[mode] || ANIMATION_PRESETS.full;
     const distance = Math.max(els.spacer.offsetHeight, 1);
     const p = clamp(window.scrollY / distance, 0, 1);
     const isMobile = window.innerWidth <= 767;
@@ -278,19 +324,19 @@
       els.scrollHint.style.transform = `translate(-50%, ${(hintFade * 16).toFixed(1)}px)`;
     }
 
-    // 2) Cartas giram e saem em 2D (mesmo comportamento dos dois lados)
+    // 2) Cartas giram e saem em 2D (Completa ou Suave)
     const cardMotion = easeOutCubic(rangeProgress(p, 0.04, 0.96));
-    const cardFade = rangeProgress(p, ANIMATION_2D.fadeStart, ANIMATION_2D.fadeEnd);
+    const cardFade = rangeProgress(p, preset.fadeStart, preset.fadeEnd);
 
     cardNodes.forEach(({ el, config }) => {
       const dirX = config.side === "left" ? -1 : 1;
       const baseY = isMobile ? config.mY : config.y;
       const dirY = (baseY - 50) / 50;
 
-      const moveX = dirX * cardMotion * ANIMATION_2D.travelX * travelFactor;
-      const moveY = dirY * cardMotion * ANIMATION_2D.travelY * travelFactor;
-      const rot = config.rot + dirX * cardMotion * ANIMATION_2D.spinDegrees;
-      const scale = 1 - cardMotion * (1 - ANIMATION_2D.endScale);
+      const moveX = dirX * cardMotion * preset.travelX * travelFactor;
+      const moveY = dirY * cardMotion * preset.travelY * travelFactor;
+      const rot = config.rot + dirX * cardMotion * preset.spinDegrees;
+      const scale = 1 - cardMotion * (1 - preset.endScale);
 
       el.style.transform = `translate3d(${moveX.toFixed(1)}px, ${moveY.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
       el.style.opacity = String(1 - cardFade);
@@ -300,7 +346,7 @@
     if (els.center) {
       const centerP = easeOutCubic(rangeProgress(p, 0.12, 0.72));
       els.center.style.opacity = String(1 - centerP);
-      els.center.style.transform = `translate3d(0, ${(-centerP * 36).toFixed(1)}px, 0) scale(${(1 - centerP * 0.08).toFixed(3)})`;
+      els.center.style.transform = `translate3d(0, ${(-centerP * preset.centerLiftY).toFixed(1)}px, 0) scale(${(1 - centerP * preset.centerScaleDrop).toFixed(3)})`;
     }
 
     // 4) Palco da introdução sai de cena no final da rolagem
@@ -336,21 +382,22 @@
   function init() {
     renderLogos();
     buildCards();
-    applyBasePositions();
-    updateScrollAnimation();
+    applyAnimationMode();
 
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", () => {
-      applyBasePositions();
-      requestUpdate();
+      if (getAnimationMode() !== "off") {
+        applyBasePositions();
+        requestUpdate();
+      }
     });
   }
 
   window.BlitzApp.intro = {
     init,
+    applyAnimationMode,
     refresh: () => {
-      applyBasePositions();
-      updateScrollAnimation();
+      applyAnimationMode();
     }
   };
 })();

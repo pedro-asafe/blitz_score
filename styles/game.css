@@ -164,6 +164,262 @@
   font-weight: 800;
 }
 
+/* Barra de modo de teclado na tela de rodada */
+.game-mode-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: #f2f7fd;
+  border: 1.5px solid #cfe0f5;
+}
+
+.game-mode-label {
+  font-family: "Baloo 2", cursive;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.btn-inline-link {
+  padding: 5px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: "Baloo 2", cursive;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-inline-link:hover {
+  background: var(--bg-soft);
+}
+
+/* Destaque da linha sendo editada no teclado virtual */
+.player-item.is-editing {
+  background: #fffbeb;
+  border-color: var(--blitz-yellow-dark);
+  box-shadow: 0 0 0 3px rgba(242, 204, 57, 0.28);
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.player-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+/* Botão clicável do modo Teclado Virtual */
+.score-trigger {
+  min-width: 112px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border-strong);
+  background: #ffffff;
+  box-shadow: 0 3px 0 var(--border-strong);
+  font-family: "Baloo 2", cursive;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.score-trigger:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--border-strong);
+}
+
+/* Grupo com botão ± (Modo Padrão 1: text + inputmode="numeric") */
+.score-input-group {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 12px;
+  border: 2px solid var(--border-strong);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.sign-toggle-btn {
+  width: 42px;
+  min-height: 46px;
+  border: none;
+  border-right: 2px solid var(--border-strong);
+  background: #fff7ed;
+  color: var(--blitz-red);
+  font-family: "Baloo 2", cursive;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sign-toggle-btn.is-negative {
+  background: var(--blitz-red);
+  color: #ffffff;
+}
+
+.score-input-group .score-input {
+  width: 78px;
+  min-height: 46px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.score-trigger.is-positive,
+.score-input.is-positive {
+  color: var(--blitz-green);
+}
+
+.score-trigger.is-negative,
+.score-input.is-negative {
+  color: var(--blitz-red);
+}
+
+/* Suporte ao aviso de pontos extremos na linha do jogador */
+.player-item {
+  flex-wrap: wrap;
+}
+
+.player-item.is-warning {
+  background: #fffbeb;
+  border-color: #f59e0b;
+}
+
+.player-item.is-blocked {
+  background: #fef2f2;
+  border-color: var(--blitz-red);
+}
+
+.player-score-alert {
+  flex-basis: 100%;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.player-score-alert[hidden] {
+  display: none;
+}
+
+.player-score-alert--warn {
+  color: #b45309;
+}
+
+.player-score-alert--block {
+  color: #b91c1c;
+}
+
+/* =========================================================
+   ETAPA 2: DESTAQUE DISCRETO DO LÍDER + MODAL DE SAÍDA
+   ========================================================= */
+.player-marker {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.leader-marker-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 1px 0 rgba(27, 34, 44, 0.14));
+  animation: leaderCrownPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes leaderCrownPop {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Rodapé discreto do líder à esquerda no final da lista */
+.leader-footnote {
+  margin-top: 10px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.35;
+  text-align: left;
+}
+
+.leader-footnote[hidden] {
+  display: none;
+}
+
+.leader-footnote__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.leader-footnote__text strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.leader-footnote__pts {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Modal compacto de confirmação de saída */
+.modal-content--compact {
+  max-width: 420px;
+  text-align: center;
+}
+
+.confirm-modal__text {
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: -4px 0 22px;
+}
+
+.confirm-modal__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.btn-danger {
+  background: var(--blitz-red);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background: var(--blitz-red-dark);
+}
+
 @media (max-width: 480px) {
   .player-item {
     padding: 12px 14px;
@@ -171,5 +427,9 @@
 
   .score-input {
     width: 96px;
+  }
+
+  .leader-footnote {
+    font-size: 0.78rem;
   }
 }
