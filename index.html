@@ -55,7 +55,7 @@
         <span class="app-header__name">BLITZ! SCORE</span>
       </button>
 
-      <div class="app-header__round" id="header-round-badge" hidden>
+      <div class="app-header__round" id="header-round-badge" hidden role="button" tabindex="0" title="Abrir Tabela Completa">
         Round 1 / 4
       </div>
 
@@ -201,7 +201,61 @@
 
     <!-- 4. GAME SCREEN -->
     <section id="game-screen" class="screen">
+      <!-- DOCK FLUTUANTE DA PARTIDA -->
+      <aside class="game-dock" aria-label="Atalhos rápidos da partida">
+        <button
+          type="button"
+          class="dock-btn dock-btn--table"
+          id="dock-btn-table"
+          data-tooltip="Tabela Completa"
+          aria-label="Abrir Tabela Completa"
+        >
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="3" y1="15" x2="21" y2="15"></line>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+          <span class="dock-btn__label">Tabela</span>
+        </button>
+
+        <button
+          type="button"
+          class="dock-btn dock-btn--settings"
+          id="dock-btn-settings"
+          data-tooltip="Configurações"
+          aria-label="Abrir Configurações"
+        >
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+          </svg>
+          <span class="dock-btn__label">Ajustes</span>
+        </button>
+
+        <button
+          type="button"
+          class="dock-btn dock-btn--clear"
+          id="dock-btn-clear"
+          data-tooltip="Zerar pontos deste round"
+          aria-label="Zerar pontos do round atual"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span class="dock-btn__label">Zerar</span>
+        </button>
+      </aside>
+
       <div class="panel">
+        <div class="past-round-banner" id="past-round-banner" hidden>
+          <span id="past-round-text">Corrigindo Round 1</span>
+          <button type="button" class="past-round-banner__jump" id="btn-jump-latest">
+            Voltar ao Round 2 →
+          </button>
+        </div>
+        
         <div class="game-subbar">
           <p class="game-tip">Informe os pontos de cada jogador nesta rodada (aceita valores negativos).</p>
         </div>
@@ -210,7 +264,20 @@
         <div class="leader-footnote" id="leader-footnote" hidden></div>
 
         <div class="btn-stack">
-          <button type="button" class="btn btn-primary" id="next-round-btn">Próximo Round</button>
+          <div class="round-nav-row">
+            <button
+              type="button"
+              class="btn btn-outline btn-prev-round"
+              id="btn-prev-round"
+              title="Voltar para o round anterior"
+              hidden
+            >
+              ← Anterior
+            </button>
+            <button type="button" class="btn btn-primary" id="next-round-btn">
+              Próximo Round
+            </button>
+          </div>
           <button type="button" class="btn btn-ghost" id="btn-game-home">Voltar ao Início</button>
         </div>
       </div>
@@ -295,6 +362,9 @@
   <div id="full-table-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="full-table-title">
     <div class="modal-content modal-content--wide">
       <h2 class="screen-title" id="full-table-title">Tabela Completa</h2>
+      <p class="full-table-hint" id="full-table-hint" hidden>
+        Toque em qualquer pontuação para corrigir na hora, ou no número do Round para ir até ele.
+      </p>
       <div class="full-table" id="full-table-content"></div>
       <div class="btn-stack">
         <button type="button" class="btn btn-primary" id="btn-close-table-modal">Fechar</button>

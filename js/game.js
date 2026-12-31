@@ -18,19 +18,28 @@
   }
 
   const els = {
+    headerRoundBadge: document.getElementById("header-round-badge"),
+    pastRoundBanner: document.getElementById("past-round-banner"),
+    pastRoundText: document.getElementById("past-round-text"),
+    btnJumpLatest: document.getElementById("btn-jump-latest"),
     playerList: document.getElementById("player-list"),
     leaderFootnote: document.getElementById("leader-footnote"),
     gameModeLabel: document.getElementById("game-mode-label"),
     gameTip: document.getElementById("game-tip"),
     btnGameSettings: document.getElementById("btn-game-settings"),
+    btnPrevRound: document.getElementById("btn-prev-round"),
     nextRoundBtn: document.getElementById("next-round-btn"),
     btnGameHome: document.getElementById("btn-game-home"),
+    dockBtnTable: document.getElementById("dock-btn-table"),
+    dockBtnSettings: document.getElementById("dock-btn-settings"),
+    dockBtnClear: document.getElementById("dock-btn-clear"),
     resultsLeaderboard: document.getElementById("results-leaderboard"),
     btnFullTable: document.getElementById("btn-full-table"),
     btnPlayAgain: document.getElementById("btn-play-again"),
     btnResultsNew: document.getElementById("btn-results-new"),
     btnResultsHome: document.getElementById("btn-results-home"),
     fullTableModal: document.getElementById("full-table-modal"),
+    fullTableHint: document.getElementById("full-table-hint"),
     fullTableContent: document.getElementById("full-table-content"),
     btnCloseTableModal: document.getElementById("btn-close-table-modal"),
     confirmExitModal: document.getElementById("confirm-exit-modal"),
@@ -133,10 +142,7 @@
     const maxTotal = Math.max(...totals);
     const minTotal = Math.min(...totals);
 
-    // Se todos estiverem empatados com o mesmo total, não destaca ninguém
-    if (maxTotal === minTotal) {
-      return empty;
-    }
+    if (maxTotal === minTotal) return empty;
 
     const leaderIndices = new Set();
     totals.forEach((total, idx) => {
@@ -214,7 +220,7 @@
   }
 
   /* =========================================================
-     FLUXO DA PARTIDA
+     FLUXO DA PARTIDA (INICIAR, RENDERIZAR, VOLTAR E ZERAR)
      ========================================================= */
   function start() {
     const { state, nav } = window.BlitzApp;
@@ -225,6 +231,7 @@
       state.gameScores[player] = new Array(state.rounds).fill(0);
     });
     state.currentRound = 1;
+    state.maxReachedRound = 1;
 
     renderCurrentRound();
     nav.showScreen("game-screen");
@@ -235,8 +242,28 @@
     const mode = state.settings.inputMode;
     const activeKeypadIdx = keypad ? keypad.getActivePlayerIndex() : -1;
     const leaderState = getLeaderState();
+    const maxReached = Math.max(state.maxReachedRound || 1, state.currentRound);
+    const isCorrectingPast = state.currentRound < maxReached;
 
     nav.updateRoundBadge(state.currentRound, state.rounds);
+
+    // Banner de correção de rodada anterior
+    if (els.pastRoundBanner) {
+      els.pastRoundBanner.hidden = !isCorrectingPast;
+      if (isCorrectingPast) {
+        if (els.pastRoundText) {
+          els.pastRoundText.textContent = `Corrigindo Round ${state.currentRound}`;
+        }
+        if (els.btnJumpLatest) {
+          els.btnJumpLatest.textContent = `Voltar ao Round ${maxReached} →`;
+        }
+      }
+    }
+
+    // Botão "← Anterior" aparece a partir do Round 2
+    if (els.btnPrevRound) {
+      els.btnPrevRound.hidden = state.currentRound <= 1;
+    }
 
     if (els.gameModeLabel && settings) {
       els.gameModeLabel.textContent = settings.getInputModeMeta().fullLabel;
@@ -328,8 +355,12 @@
     renderLeaderFootnote(leaderState);
     bindScoreControls(mode);
 
-    els.nextRoundBtn.textContent =
-      state.currentRound === state.rounds ? "Finalizar Partida" : "Próximo Round";
+    if (isCorrectingPast) {
+      els.nextRoundBtn.textContent = `Ir para Round ${state.currentRound + 1}`;
+    } else {
+      els.nextRoundBtn.textContent =
+        state.currentRound === state.rounds ? "Finalizar Partida" : "Próximo Round";
+    }
   }
 
   function bindScoreControls(mode) {
@@ -338,7 +369,10 @@
     if (mode === "virtual") {
       els.playerList.querySelectorAll(".score-trigger").forEach((btn) => {
         btn.addEventListener("click", () => {
-          keypad.open(parseInt(btn.dataset.playerIndex, 10));
+          keypad.open(parseInt(btn.dataset.playerIndex, 10), {
+            source: "round",
+            roundNumber: state.currentRound
+          });
         });
       });
       return;
@@ -351,7 +385,6 @@
           const input = els.playerList.querySelector(`.score-input[data-player-index="${idx}"]`);
           if (!input) return;
 
-          // Vibração tátil ao inverter o sinal
           if (state.settings.haptics === "on" && navigator.vibrate) {
             navigator.vibrate(10);
           }
@@ -417,7 +450,6 @@
         }
       });
 
-      // Avanço Automático com Enter nos inputs nativos
       input.addEventListener("keydown", (e) => {
         if (e.key !== "Enter") return;
         e.preventDefault();
@@ -441,37 +473,110 @@
     });
   }
 
-  function nextRound() {
-    const { state, keypad, settings, SCORE_LIMITS } = window.BlitzApp;
+  function validateCurrentRoundIfBlocked() {
+    const { state, settings, SCORE_LIMITS } = window.BlitzApp;
+    if (state.settings.extremeWarning !== "block") return true;
+
+    const invalidIdx = state.players.findIndex((player) => {
+      const score = state.gameScores[player][state.currentRound - 1];
+      return getRowAlertState(score).status === "block";
+    });
+
+    if (invalidIdx !== -1) {
+      const row = els.playerList.querySelector(`.player-item[data-row-index="${invalidIdx}"]`);
+      if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      const input = els.playerList.querySelector(`.score-input[data-player-index="${invalidIdx}"]`);
+      if (input) input.focus();
+
+      if (settings && settings.showToast) {
+        settings.showToast(
+          `Corrija os valores fora do limite (${SCORE_LIMITS.min} a ${SCORE_LIMITS.max}) antes de continuar.`
+        );
+      }
+      return false;
+    }
+
+    return true;
+  }
+
+  function prevRound() {
+    const { state, keypad } = window.BlitzApp;
+    if (keypad && keypad.isOpen()) keypad.close();
+    if (state.currentRound <= 1) return;
+    if (!validateCurrentRoundIfBlocked()) return;
+
+    state.currentRound--;
+    renderCurrentRound();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function jumpToRound(roundNumber) {
+    const { state, keypad } = window.BlitzApp;
     if (keypad && keypad.isOpen()) keypad.close();
 
-    // Se o modo Bloquear estiver ativo, valida todos os jogadores antes de avançar
-    if (state.settings.extremeWarning === "block") {
-      const invalidIdx = state.players.findIndex((player) => {
-        const score = state.gameScores[player][state.currentRound - 1];
-        return getRowAlertState(score).status === "block";
-      });
+    const maxAllowed = Math.max(state.maxReachedRound || 1, state.currentRound);
+    const target = Math.min(Math.max(1, roundNumber), maxAllowed);
+    if (target === state.currentRound) return;
+    if (!validateCurrentRoundIfBlocked()) return;
 
-      if (invalidIdx !== -1) {
-        const row = els.playerList.querySelector(`.player-item[data-row-index="${invalidIdx}"]`);
-        if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+    state.currentRound = target;
+    renderCurrentRound();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
-        const input = els.playerList.querySelector(`.score-input[data-player-index="${invalidIdx}"]`);
-        if (input) input.focus();
+  function clearCurrentRound() {
+    const { state, keypad, settings } = window.BlitzApp;
+    if (keypad && keypad.isOpen()) keypad.close();
 
-        if (settings && settings.showToast) {
-          settings.showToast(
-            `Corrija os valores fora do limite (${SCORE_LIMITS.min} a ${SCORE_LIMITS.max}) antes de avançar.`
-          );
-        }
-        return;
+    const roundIdx = state.currentRound - 1;
+    const hasNonZero = state.players.some((p) => (state.gameScores[p][roundIdx] || 0) !== 0);
+
+    if (!hasNonZero) {
+      if (settings && settings.showToast) {
+        settings.showToast(`O Round ${state.currentRound} já está zerado.`);
       }
+      return;
     }
+
+    // Guarda snapshot para o botão "Desfazer"
+    const snapshot = {};
+    state.players.forEach((p) => {
+      snapshot[p] = state.gameScores[p][roundIdx] || 0;
+      state.gameScores[p][roundIdx] = 0;
+    });
+
+    const clearedRoundNum = state.currentRound;
+    renderCurrentRound();
+
+    if (settings && settings.showToast) {
+      settings.showToast(`Pontos do Round ${clearedRoundNum} zerados.`, {
+        actionLabel: "Desfazer",
+        onAction: () => {
+          state.players.forEach((p) => {
+            if (snapshot[p] !== undefined && state.gameScores[p]) {
+              state.gameScores[p][roundIdx] = snapshot[p];
+            }
+          });
+          renderCurrentRound();
+          settings.showToast("Pontuação restaurada!");
+        }
+      });
+    }
+  }
+
+  function nextRound() {
+    const { state, keypad } = window.BlitzApp;
+    if (keypad && keypad.isOpen()) keypad.close();
+    if (!validateCurrentRoundIfBlocked()) return;
 
     if (state.currentRound === state.rounds) {
       finishGame();
     } else {
       state.currentRound++;
+      if (state.currentRound > (state.maxReachedRound || 1)) {
+        state.maxReachedRound = state.currentRound;
+      }
       renderCurrentRound();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -498,7 +603,6 @@
 
     state.history.unshift(state.currentGame);
 
-    // Mantém no máximo o limite configurado e persiste no localStorage
     if (window.BlitzApp.storage) {
       const maxItems = window.BlitzApp.storage.MAX_HISTORY_ITEMS || 200;
       if (state.history.length > maxItems) {
@@ -532,10 +636,121 @@
       .join("");
   }
 
+  /* =========================================================
+     TABELA COMPLETA (EDITÁVEL NO JOGO / SOMENTE LEITURA NO HISTÓRICO)
+     ========================================================= */
+  function renderLiveEditableTable() {
+    const { state, escapeHtml, keypad, settings } = window.BlitzApp;
+    const maxReached = Math.max(state.maxReachedRound || 1, state.currentRound);
+    const headerCells = state.players.map((p) => `<th>${escapeHtml(p)}</th>`).join("");
+
+    let bodyRows = "";
+    for (let round = 1; round <= state.rounds; round++) {
+      const isReached = round <= maxReached;
+      const isCurrent = round === state.currentRound;
+
+      const roundHeaderCell = isReached
+        ? `<button type="button" class="round-jump-btn" data-jump-round="${round}" title="Ir para o Round ${round}">R${round}</button>`
+        : `R${round}`;
+
+      const cells = state.players
+        .map((player, pIndex) => {
+          if (!isReached) {
+            return `<td class="table-cell-future">—</td>`;
+          }
+          const val = state.gameScores[player][round - 1] || 0;
+          return `
+            <td>
+              <button
+                type="button"
+                class="table-cell-btn ${scoreColorClass(val)}"
+                data-edit-player="${pIndex}"
+                data-edit-round="${round}"
+                title="Editar ${escapeHtml(player)} no Round ${round}"
+              >${val}</button>
+            </td>
+          `;
+        })
+        .join("");
+
+      bodyRows += `<tr class="${isCurrent ? "is-current-round" : ""}"><td class="round-header">${roundHeaderCell}</td>${cells}</tr>`;
+    }
+
+    const totalCells = state.players
+      .map((player) => {
+        const arr = state.gameScores[player] || [];
+        let total = 0;
+        for (let i = 0; i < maxReached; i++) {
+          total += arr[i] || 0;
+        }
+        return `<td class="total-cell">${total}</td>`;
+      })
+      .join("");
+
+    els.fullTableContent.innerHTML = `
+      <table class="game-table">
+        <thead>
+          <tr>
+            <th>Rodada</th>
+            ${headerCells}
+          </tr>
+        </thead>
+        <tbody>
+          ${bodyRows}
+          <tr>
+            <td class="total-label">Total</td>
+            ${totalCells}
+          </tr>
+        </tbody>
+      </table>
+    `;
+
+    // Clique em qualquer célula abre o teclado virtual para editar na hora
+    els.fullTableContent.querySelectorAll(".table-cell-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pIndex = parseInt(btn.dataset.editPlayer, 10);
+        const rNumber = parseInt(btn.dataset.editRound, 10);
+        if (keypad && keypad.open) {
+          keypad.open(pIndex, {
+            source: "table",
+            roundNumber: rNumber,
+            onSave: () => {
+              renderLiveEditableTable();
+            }
+          });
+        }
+      });
+    });
+
+    // Clique em R1, R2, etc. pula direto para aquela rodada
+    els.fullTableContent.querySelectorAll(".round-jump-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetRound = parseInt(btn.dataset.jumpRound, 10);
+        closeFullTableModal();
+        jumpToRound(targetRound);
+        if (settings && settings.showToast) {
+          settings.showToast(`Visualizando Round ${targetRound}`);
+        }
+      });
+    });
+  }
+
   function openFullTableModal(targetGame) {
     const { state, escapeHtml } = window.BlitzApp;
+
+    // 1. Se abriu durante uma partida ativa (dock ou pílula do header) -> Tabela Editável
+    if (!targetGame && isMatchInProgress()) {
+      if (els.fullTableHint) els.fullTableHint.hidden = false;
+      renderLiveEditableTable();
+      els.fullTableModal.classList.add("active");
+      return;
+    }
+
+    // 2. Se veio do Histórico ou da Tela de Resultados -> Tabela Somente Leitura
     const game = targetGame || state.currentGame;
     if (!game) return;
+
+    if (els.fullTableHint) els.fullTableHint.hidden = true;
 
     const headerCells = game.players.map((p) => `<th>${escapeHtml(p)}</th>`).join("");
 
@@ -580,12 +795,47 @@
   }
 
   function init() {
+    if (els.btnPrevRound) els.btnPrevRound.addEventListener("click", prevRound);
     if (els.nextRoundBtn) els.nextRoundBtn.addEventListener("click", nextRound);
+
+    if (els.btnJumpLatest) {
+      els.btnJumpLatest.addEventListener("click", () => {
+        jumpToRound(window.BlitzApp.state.maxReachedRound || 1);
+      });
+    }
+
     if (els.btnGameSettings) {
       els.btnGameSettings.addEventListener("click", () => {
         window.BlitzApp.settings.openScreen("game-screen");
       });
     }
+
+    // Atalhos do Dock Flutuante
+    if (els.dockBtnTable) {
+      els.dockBtnTable.addEventListener("click", () => openFullTableModal());
+    }
+    if (els.dockBtnSettings) {
+      els.dockBtnSettings.addEventListener("click", () => {
+        window.BlitzApp.settings.openScreen("game-screen");
+      });
+    }
+    if (els.dockBtnClear) {
+      els.dockBtnClear.addEventListener("click", clearCurrentRound);
+    }
+
+    // Pílula Round X / 4 clicável no Header
+    if (els.headerRoundBadge) {
+      els.headerRoundBadge.addEventListener("click", () => {
+        if (isMatchInProgress()) openFullTableModal();
+      });
+      els.headerRoundBadge.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && isMatchInProgress()) {
+          e.preventDefault();
+          openFullTableModal();
+        }
+      });
+    }
+
     if (els.btnGameHome) els.btnGameHome.addEventListener("click", requestExitToHome);
     if (els.btnFullTable) els.btnFullTable.addEventListener("click", () => openFullTableModal());
     if (els.btnPlayAgain) els.btnPlayAgain.addEventListener("click", start);
@@ -599,7 +849,6 @@
       });
     }
 
-    // Eventos do modal de confirmação de saída
     if (els.btnCancelExit) els.btnCancelExit.addEventListener("click", closeExitModal);
     if (els.btnConfirmExit) {
       els.btnConfirmExit.addEventListener("click", () => {

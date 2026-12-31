@@ -420,6 +420,331 @@
   background: var(--blitz-red-dark);
 }
 
+/* =========================================================
+   ETAPA 7: VOLTAR ROUND, DOCK FLUTUANTE E TABELA EDITÁVEL
+   ========================================================= */
+
+/* Espaço extra no fim da tela no mobile para o dock inferior não cobrir o último botão */
+@media (max-width: 860px) {
+  #game-screen {
+    padding-bottom: 78px;
+  }
+}
+
+/* Banner de correção de rodada anterior */
+.past-round-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: rgba(242, 204, 57, 0.22);
+  border: 1.5px solid var(--blitz-yellow-dark);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.past-round-banner[hidden] {
+  display: none;
+}
+
+.past-round-banner__jump {
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "Baloo 2", cursive;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.past-round-banner__jump:hover {
+  background: var(--bg-soft);
+}
+
+/* Linha de navegação: [ ← Anterior ] [ Próximo Round ] */
+.round-nav-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn-prev-round {
+  width: auto;
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  font-size: 0.96rem;
+}
+
+.btn-prev-round[hidden] {
+  display: none;
+}
+
+/* Dock flutuante — PC (> 860px): próximo à lateral direita do painel central */
+.game-dock {
+  position: fixed;
+  top: 50%;
+  left: min(calc(50% + 360px), calc(100vw - 80px));
+  right: auto;
+  transform: translateY(-50%);
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 var(--border-strong), 0 14px 28px rgba(0, 0, 0, 0.18);
+}
+
+.dock-btn {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: var(--bg-soft);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dock-btn:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.dock-btn:active {
+  transform: scale(0.95);
+}
+
+.dock-btn--table:hover {
+  background: rgba(31, 124, 196, 0.16);
+  color: var(--blitz-blue);
+}
+
+.dock-btn--settings:hover {
+  background: rgba(47, 143, 70, 0.16);
+  color: var(--blitz-green);
+}
+
+.dock-btn--clear:hover {
+  background: rgba(220, 74, 56, 0.16);
+  color: var(--blitz-red);
+}
+
+.dock-btn__label {
+  display: none;
+}
+
+/* Tooltip elegante no Desktop (aparece à direita para nunca cobrir o painel de jogo) */
+@media (min-width: 861px) and (hover: hover) {
+  .dock-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translateY(-50%) translateX(-6px);
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: #141a24;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+
+  .dock-btn:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* Em telas médias (861px–1080px), joga o tooltip para a esquerda para não cortar na borda */
+@media (min-width: 861px) and (max-width: 1080px) and (hover: hover) {
+  .dock-btn::after {
+    left: auto;
+    right: calc(100% + 14px);
+    transform: translateY(-50%) translateX(6px);
+  }
+
+  .dock-btn:hover::after {
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* Tablet estreito e Mobile (<= 860px): pílula flutuante fixa na base acompanhando o scroll */
+@media (max-width: 860px) {
+  .game-dock {
+    top: auto;
+    left: 50%;
+    right: auto;
+    bottom: 14px;
+    transform: translateX(-50%);
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 var(--border-strong), 0 12px 26px rgba(0, 0, 0, 0.26);
+  }
+
+  .dock-btn {
+    width: auto;
+    height: 42px;
+    padding: 0 14px;
+    gap: 7px;
+    border-radius: 999px;
+  }
+
+  .dock-btn__label {
+    display: inline;
+    font-family: "Baloo 2", cursive;
+    font-size: 0.9rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .dock-btn {
+    padding: 0 11px;
+    gap: 5px;
+  }
+
+  .dock-btn__label {
+    font-size: 0.82rem;
+  }
+}
+
+/* Células clicáveis na Tabela Completa (modo de edição durante a partida) */
+.full-table-hint {
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: -6px 0 14px;
+}
+
+.full-table-hint[hidden] {
+  display: none;
+}
+
+.table-cell-btn {
+  width: 100%;
+  min-width: 44px;
+  min-height: 34px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: "Baloo 2", cursive;
+  font-size: 1.02rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+
+.table-cell-btn:hover {
+  background: rgba(31, 124, 196, 0.14);
+  border-color: var(--blitz-blue);
+}
+
+.table-cell-btn:active {
+  transform: scale(0.95);
+}
+
+.table-cell-btn.is-positive {
+  color: var(--blitz-green);
+}
+
+.table-cell-btn.is-negative {
+  color: var(--blitz-red);
+}
+
+.table-cell-future {
+  color: var(--muted);
+  opacity: 0.45;
+  font-weight: 700;
+}
+
+.game-table tr.is-current-round td.round-header {
+  background: rgba(242, 204, 57, 0.28);
+}
+
+.round-jump-btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+.round-jump-btn:hover {
+  color: var(--blitz-blue);
+}
+
+/* Ajustes finos para os temas Escuro e Papel Suave */
+body[data-theme="dark"] .game-dock {
+  border-color: #465772;
+  box-shadow: 0 5px 0 #090d14, 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+body[data-theme="dark"] .dock-btn {
+  background: #232e40;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .dock-btn:hover {
+  border-color: #607596;
+}
+
+body[data-theme="dark"] .past-round-banner {
+  background: rgba(242, 204, 57, 0.16);
+  border-color: #b5941c;
+}
+
+body[data-theme="dark"] .past-round-banner__jump {
+  background: #232e40;
+  border-color: #465772;
+}
+
+body[data-theme="dark"] .table-cell-btn.is-positive {
+  color: #4ade80;
+}
+
+body[data-theme="dark"] .table-cell-btn.is-negative {
+  color: #f87171;
+}
+
+body[data-theme="paper"] .table-cell-btn.is-positive {
+  color: #488059;
+}
+
+body[data-theme="paper"] .table-cell-btn.is-negative {
+  color: #b85d50;
+}
+
 @media (max-width: 480px) {
   .player-item {
     padding: 12px 14px;

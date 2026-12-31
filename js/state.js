@@ -17,6 +17,7 @@
     players: [],
     rounds: 4,
     currentRound: 1,
+    maxReachedRound: 1,
     currentPlayerIndex: 0,
     gameScores: {},
     history: [],
@@ -50,6 +51,7 @@
     state.players = [];
     state.gameScores = {};
     state.currentRound = 1;
+    state.maxReachedRound = 1;
     state.currentGame = null;
   }
 

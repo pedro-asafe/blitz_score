@@ -398,14 +398,39 @@
     toast: document.getElementById("app-toast")
   };
 
-  function showToast(message) {
+  function showToast(message, options = {}) {
     if (!els.toast) return;
-    els.toast.textContent = message;
+
+    const { actionLabel = "", onAction = null, duration = null } =
+      typeof options === "object" && options !== null ? options : {};
+
+    els.toast.innerHTML = "";
+    const textSpan = document.createElement("span");
+    textSpan.textContent = message;
+    els.toast.appendChild(textSpan);
+
+    if (actionLabel && typeof onAction === "function") {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "app-toast__action";
+      btn.textContent = actionLabel;
+      btn.addEventListener("click", () => {
+        clearTimeout(toastTimer);
+        els.toast.classList.remove("is-visible", "has-action");
+        onAction();
+      });
+      els.toast.appendChild(btn);
+      els.toast.classList.add("has-action");
+    } else {
+      els.toast.classList.remove("has-action");
+    }
+
     els.toast.classList.add("is-visible");
     clearTimeout(toastTimer);
+    const ms = duration || (actionLabel ? 4500 : 2000);
     toastTimer = setTimeout(() => {
-      els.toast.classList.remove("is-visible");
-    }, 2000);
+      els.toast.classList.remove("is-visible", "has-action");
+    }, ms);
   }
 
   function getOptionDescription(item, option) {

@@ -379,6 +379,42 @@
   border-left-color: #b7c2d1;
 }
 
+/* Suporte a botão de ação (ex.: Desfazer) dentro do toast */
+.app-toast {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.app-toast.has-action {
+  pointer-events: auto;
+}
+
+.app-toast__action {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: none;
+  background: var(--blitz-yellow, #f2cc39);
+  color: #161b22;
+  font-family: "Baloo 2", cursive;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.app-toast__action:hover {
+  filter: brightness(0.95);
+}
+
+/* Evita sobrepor o dock inferior no mobile durante o jogo */
+@media (max-width: 860px) {
+  .app-toast {
+    bottom: 78px;
+  }
+}
+
 /* Mobile: seletor quebra para a linha de baixo ocupando 100% */
 @media (max-width: 640px) {
   .settings-section {

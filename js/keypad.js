@@ -7,9 +7,12 @@
 
   const kp = {
     isOpen: false,
+    source: "round", // "round" | "table"
     playerIndex: 0,
+    roundNumber: 1,
     rawValue: "0",
-    originalScore: 0
+    originalScore: 0,
+    onSave: null
   };
 
   const els = {
@@ -47,7 +50,7 @@
     if (mode === "off" || !isExtremeScore(numericVal)) {
       return "ok";
     }
-    return mode; // "warn" | "block"
+    return mode;
   }
 
   function shakeDisplay() {
@@ -62,8 +65,12 @@
     const player = state.players[kp.playerIndex];
     if (!player) return;
 
-    state.gameScores[player][state.currentRound - 1] = parseRawToInt(kp.rawValue);
+    state.gameScores[player][kp.roundNumber - 1] = parseRawToInt(kp.rawValue);
     window.BlitzApp.game.renderCurrentRound();
+
+    if (typeof kp.onSave === "function") {
+      kp.onSave(kp.roundNumber, kp.playerIndex);
+    }
   }
 
   function renderDots() {
@@ -117,7 +124,11 @@
     const autoAdvance = state.settings.autoAdvance === "on";
     const isLast = kp.playerIndex === state.players.length - 1;
 
-    els.progressPill.textContent = `Jogador ${kp.playerIndex + 1} de ${state.players.length}`;
+    els.progressPill.textContent =
+      kp.source === "table"
+        ? `Tabela • Round ${kp.roundNumber}`
+        : `Jogador ${kp.playerIndex + 1} de ${state.players.length}`;
+
     els.playerName.textContent = playerName;
     renderDots();
 
@@ -129,7 +140,9 @@
       els.minusKey.classList.toggle("is-active", isNeg);
     }
 
-    if (!autoAdvance) {
+    if (kp.source === "table") {
+      els.nextBtn.textContent = "Salvar";
+    } else if (!autoAdvance) {
       els.nextBtn.textContent = "Confirmar";
     } else {
       els.nextBtn.textContent = isLast ? "Concluir" : "Próximo Jogador";
@@ -146,18 +159,25 @@
     }
   }
 
-  function open(playerIndex) {
+  function open(playerIndex, options = {}) {
     const { state } = window.BlitzApp;
     const player = state.players[playerIndex];
     if (!player || !els.backdrop) return;
 
-    const currentScore = state.gameScores[player][state.currentRound - 1] || 0;
+    const roundNumber = options.roundNumber || state.currentRound;
+    const currentScore = state.gameScores[player][roundNumber - 1] || 0;
+
     kp.isOpen = true;
+    kp.source = options.source || "round";
     kp.playerIndex = playerIndex;
+    kp.roundNumber = roundNumber;
     kp.originalScore = currentScore;
     kp.rawValue = String(currentScore);
+    kp.onSave = typeof options.onSave === "function" ? options.onSave : null;
 
-    window.BlitzApp.game.renderCurrentRound();
+    if (kp.source === "round") {
+      window.BlitzApp.game.renderCurrentRound();
+    }
     updateUI(false);
 
     els.backdrop.classList.add("is-open");
@@ -172,7 +192,6 @@
     const status = getValidationStatus(numericVal);
 
     if (status === "block") {
-      // Não trava o usuário no modal: descarta o valor bloqueado e mantém o anterior
       if (window.BlitzApp.settings && window.BlitzApp.settings.showToast) {
         window.BlitzApp.settings.showToast("Valor fora do limite ignorado.");
       }
@@ -181,6 +200,7 @@
     }
 
     kp.isOpen = false;
+    kp.onSave = null;
     els.backdrop.classList.remove("is-open");
     els.backdrop.setAttribute("aria-hidden", "true");
     document.body.classList.remove("keypad-open");
@@ -198,9 +218,25 @@
 
     saveCurrentScore();
 
+    // Edição vinda da tabela salva e fecha sem pular de jogador
+    if (kp.source === "table") {
+      const editedRound = kp.roundNumber;
+      kp.isOpen = false;
+      kp.onSave = null;
+      els.backdrop.classList.remove("is-open");
+      els.backdrop.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("keypad-open");
+
+      if (window.BlitzApp.settings && window.BlitzApp.settings.showToast) {
+        window.BlitzApp.settings.showToast(`Round ${editedRound} atualizado!`);
+      }
+      return;
+    }
+
     const autoAdvance = state.settings.autoAdvance === "on";
     if (!autoAdvance || kp.playerIndex >= state.players.length - 1) {
       kp.isOpen = false;
+      kp.onSave = null;
       els.backdrop.classList.remove("is-open");
       els.backdrop.setAttribute("aria-hidden", "true");
       document.body.classList.remove("keypad-open");
@@ -210,7 +246,7 @@
 
     kp.playerIndex++;
     const nextPlayer = state.players[kp.playerIndex];
-    const nextScore = state.gameScores[nextPlayer][state.currentRound - 1] || 0;
+    const nextScore = state.gameScores[nextPlayer][kp.roundNumber - 1] || 0;
     kp.originalScore = nextScore;
     kp.rawValue = String(nextScore);
 
@@ -325,6 +361,6 @@
     open,
     close,
     isOpen: () => kp.isOpen,
-    getActivePlayerIndex: () => (kp.isOpen ? kp.playerIndex : -1)
+    getActivePlayerIndex: () => (kp.isOpen && kp.source === "round" ? kp.playerIndex : -1)
   };
 })();

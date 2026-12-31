@@ -128,6 +128,22 @@ body.is-subpage .app-header {
   }
 }
 
+/* Pílula de Round clicável durante a partida */
+.app-header__round {
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.app-header__round:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 var(--border-strong);
+}
+
+.app-header__round:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--border-strong);
+}
 
 @media (max-width: 480px) {
   .app-header__inner {
