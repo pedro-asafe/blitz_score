@@ -18,14 +18,25 @@ body,
    1. PAPEL SUAVE (CREME / LEITURA CONFORTÁVEL)
    ========================================================= */
 body[data-theme="paper"] {
+  /* Base quente de papel */
   --bg-page: #faf5ea;
-  --bg-soft: #efe7d7;
+  --bg-soft: #f2eadb;
   --surface: #fffdf8;
-  --ink: #25201a;
-  --muted: #6c6358;
-  --border: #dfd5c2;
-  --border-strong: #25201a;
-  --shadow-soft: 0 12px 28px rgba(56, 44, 26, 0.08);
+  --ink: #2e2720;
+  --muted: #70665a;
+  --border: #e3d9c6;
+  --border-strong: #463c32;
+  --shadow-soft: 0 12px 28px rgba(68, 53, 33, 0.08);
+
+  /* Paleta Dutch Blitz em tons pastéis */
+  --blitz-green: #96c7a4;
+  --blitz-green-dark: #82b892;
+  --blitz-blue: #90bad6;
+  --blitz-blue-dark: #7baac9;
+  --blitz-red: #e39a8e;
+  --blitz-red-dark: #d68578;
+  --blitz-yellow: #f2db88;
+  --blitz-yellow-dark: #dfc464;
 }
 
 body[data-theme="paper"] .app-header {
@@ -40,6 +51,29 @@ body[data-theme="paper"] .intro-scroll-hint {
   color: #7c7163;
 }
 
+/* Suaviza as cartas da introdução e as bolinhas dos jogadores para combinar com o pastel */
+body[data-theme="paper"] .db-card {
+  filter: saturate(0.66) brightness(1.06) sepia(0.12);
+}
+
+body[data-theme="paper"] .player-dot,
+body[data-theme="paper"] .keypad-dot {
+  filter: saturate(0.62) brightness(1.12);
+}
+
+/* Texto escuro nos botões e selos pastéis para manter contraste confortável */
+body[data-theme="paper"] .btn-primary,
+body[data-theme="paper"] .btn-secondary,
+body[data-theme="paper"] .btn-danger,
+body[data-theme="paper"] .app-header__save-btn,
+body[data-theme="paper"] .app-header__round,
+body[data-theme="paper"] .stepper__btn:active,
+body[data-theme="paper"] .sign-toggle-btn.is-negative,
+body[data-theme="paper"] .key-btn--minus.is-active {
+  color: var(--ink);
+}
+
+/* Superfícies claras em tom papel */
 body[data-theme="paper"] .btn-outline,
 body[data-theme="paper"] .input-field,
 body[data-theme="paper"] .stepper,
@@ -60,33 +94,147 @@ body[data-theme="paper"] .key-btn:hover {
   background: #f5eee0;
 }
 
-body[data-theme="paper"] .settings-section__header,
+/* Configurações: divisórias, ícones e seletores */
+body[data-theme="paper"] .settings-section__header {
+  border-bottom-color: #ebe2d2;
+}
+
 body[data-theme="paper"] .setting-item + .setting-item {
-  border-color: #ebe2d2;
+  border-top-color: #ebe2d2;
 }
 
 body[data-theme="paper"] .setting-item:focus-within {
-  background: #faf5e9;
+  background: #faf4e7;
   border-color: #d6c8ae;
 }
 
+body[data-theme="paper"] .settings-section__icon--green {
+  background: rgba(150, 199, 164, 0.34);
+  color: #467856;
+}
+
+body[data-theme="paper"] .settings-section__icon--blue {
+  background: rgba(144, 186, 214, 0.34);
+  color: #436f8f;
+}
+
+body[data-theme="paper"] .settings-section__icon--red {
+  background: rgba(227, 154, 142, 0.34);
+  color: #ad5649;
+}
+
+body[data-theme="paper"] .settings-section__icon--yellow {
+  background: rgba(242, 219, 136, 0.44);
+  color: #8f7219;
+}
+
+body[data-theme="paper"] .setting-desc {
+  border-left-color: #90bad6;
+}
+
+body[data-theme="paper"] .stepper__btn:hover {
+  background: #eaf1f6;
+  color: #436f8f;
+}
+
+body[data-theme="paper"] .stepper__bar:not(.is-active) {
+  background: #e1d7c4;
+}
+
+body[data-theme="paper"] .stepper__bar:not(.is-active):hover {
+  background: #cbbba0;
+}
+
+body[data-theme="paper"] .stepper__bar.is-active {
+  background: #679bbd;
+}
+
+body[data-theme="paper"] .stepper__bar.is-active--green {
+  background: #68a37a;
+}
+
+body[data-theme="paper"] .stepper__bar.is-active--red {
+  background: #d17869;
+}
+
+body[data-theme="paper"] .stepper__bar.is-active--yellow {
+  background: #cfa940;
+}
+
+/* Tela de jogo, números e teclado virtual */
 body[data-theme="paper"] .game-mode-info {
-  background: #f3ecdd;
-  border-color: #dcd0b8;
+  background: #edf3f6;
+  border-color: #cddce6;
+}
+
+body[data-theme="paper"] .score-trigger.is-positive,
+body[data-theme="paper"] .score-input.is-positive,
+body[data-theme="paper"] .keypad-display__value.is-positive {
+  color: #488059;
+}
+
+body[data-theme="paper"] .score-trigger.is-negative,
+body[data-theme="paper"] .score-input.is-negative,
+body[data-theme="paper"] .keypad-display__value.is-negative {
+  color: #b85d50;
+}
+
+body[data-theme="paper"] .sign-toggle-btn,
+body[data-theme="paper"] .key-btn--minus {
+  background: #faece8;
+  color: #b85d50;
+}
+
+body[data-theme="paper"] .player-item.is-editing {
+  background: #fdf7e3;
+  border-color: #dfc464;
+  box-shadow: 0 0 0 3px rgba(242, 219, 136, 0.35);
+}
+
+body[data-theme="paper"] .player-item.is-warning,
+body[data-theme="paper"] .keypad-display.is-warning {
+  background: #fdf5df;
+  border-color: #d9a74a;
+}
+
+body[data-theme="paper"] .player-item.is-blocked,
+body[data-theme="paper"] .keypad-display.is-blocked {
+  background: #fbeceb;
+  border-color: #d67e70;
+}
+
+body[data-theme="paper"] .keypad-warning--warn {
+  background: #faf0d4;
+  border-color: #d9a74a;
+  color: #825b14;
+}
+
+body[data-theme="paper"] .keypad-warning--block {
+  background: #f8e1df;
+  border-color: #d67e70;
+  color: #8f382d;
+}
+
+body[data-theme="paper"] .keypad-cursor {
+  background: #679bbd;
 }
 
 body[data-theme="paper"] .keypad-progress-pill,
-body[data-theme="paper"] .setting-badge--soon {
-  background: #efe7d7;
-}
-
+body[data-theme="paper"] .setting-badge--soon,
 body[data-theme="paper"] .key-btn--backspace {
   background: #efe7d7;
 }
 
-body[data-theme="paper"] .stepper__bar {
-  background: #dfd5c2;
+body[data-theme="paper"] .key-btn:active,
+body[data-theme="paper"] .key-btn.is-pressed {
+  background: #eaf1f6;
 }
+
+body[data-theme="paper"] .app-toast {
+  background: #3a3128;
+  color: #fffdf8;
+}
+
 
 /* =========================================================
    2. VERDE MESA (FELTRO DE MESA DE CARTAS)
@@ -237,9 +385,12 @@ body[data-theme="dark"] .btn-ghost:hover {
 }
 
 /* Configurações no escuro */
-body[data-theme="dark"] .settings-section__header,
+body[data-theme="dark"] .settings-section__header {
+  border-bottom-color: #293548;
+}
+
 body[data-theme="dark"] .setting-item + .setting-item {
-  border-color: #293548;
+  border-top-color: #293548;
 }
 
 body[data-theme="dark"] .setting-item:focus-within {
@@ -266,8 +417,28 @@ body[data-theme="dark"] .stepper__btn:hover {
   color: #60a5fa;
 }
 
-body[data-theme="dark"] .stepper__bar {
+body[data-theme="dark"] .stepper__bar:not(.is-active) {
   background: #38475e;
+}
+
+body[data-theme="dark"] .stepper__bar:not(.is-active):hover {
+  background: #4f6382;
+}
+
+body[data-theme="dark"] .stepper__bar.is-active {
+  background: #3b9eff;
+}
+
+body[data-theme="dark"] .stepper__bar.is-active--green {
+  background: #43c261;
+}
+
+body[data-theme="dark"] .stepper__bar.is-active--red {
+  background: #f0604e;
+}
+
+body[data-theme="dark"] .stepper__bar.is-active--yellow {
+  background: #f2cc39;
 }
 
 body[data-theme="dark"] .setting-badge--soon {
