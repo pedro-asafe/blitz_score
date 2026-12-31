@@ -39,6 +39,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         app.history.closeModal();
+        if (app.history.closeClearModal) app.history.closeClearModal();
         app.game.closeFullTableModal();
         app.game.closeExitModal();
       }

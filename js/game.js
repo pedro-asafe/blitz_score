@@ -497,6 +497,16 @@
     };
 
     state.history.unshift(state.currentGame);
+
+    // Mantém no máximo o limite configurado e persiste no localStorage
+    if (window.BlitzApp.storage) {
+      const maxItems = window.BlitzApp.storage.MAX_HISTORY_ITEMS || 200;
+      if (state.history.length > maxItems) {
+        state.history.length = maxItems;
+      }
+      window.BlitzApp.storage.saveHistory(state.history);
+    }
+
     window.BlitzApp.history.render();
 
     renderResults();
@@ -522,9 +532,9 @@
       .join("");
   }
 
-  function openFullTableModal() {
+  function openFullTableModal(targetGame) {
     const { state, escapeHtml } = window.BlitzApp;
-    const game = state.currentGame;
+    const game = targetGame || state.currentGame;
     if (!game) return;
 
     const headerCells = game.players.map((p) => `<th>${escapeHtml(p)}</th>`).join("");
@@ -577,7 +587,7 @@
       });
     }
     if (els.btnGameHome) els.btnGameHome.addEventListener("click", requestExitToHome);
-    if (els.btnFullTable) els.btnFullTable.addEventListener("click", openFullTableModal);
+    if (els.btnFullTable) els.btnFullTable.addEventListener("click", () => openFullTableModal());
     if (els.btnPlayAgain) els.btnPlayAgain.addEventListener("click", start);
     if (els.btnResultsNew) els.btnResultsNew.addEventListener("click", () => window.BlitzApp.setup.openConfig());
     if (els.btnResultsHome) els.btnResultsHome.addEventListener("click", () => window.BlitzApp.nav.showHome(true));
@@ -608,6 +618,7 @@
     init,
     start,
     renderCurrentRound,
+    openFullTableModal,
     closeFullTableModal,
     isMatchInProgress,
     requestExitToHome,

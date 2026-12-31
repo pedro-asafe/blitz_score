@@ -239,8 +239,13 @@
         <h2 class="screen-title">Histórico de Partidas</h2>
         <div id="history-content"></div>
 
-        <div class="btn-stack">
-          <button type="button" class="btn btn-ghost" id="btn-history-back">Voltar</button>
+        <div class="history-actions">
+          <button type="button" class="btn btn-danger" id="btn-clear-history" hidden>
+            Apagar Histórico
+          </button>
+          <button type="button" class="btn btn-ghost" id="btn-history-back">
+            Voltar ao Início
+          </button>
         </div>
       </div>
     </section>
@@ -275,8 +280,13 @@
       <h2 class="screen-title" id="modal-title">Placar Final</h2>
       <p class="modal-date" id="modal-date"></p>
       <ul class="leaderboard" id="leaderboard-list"></ul>
-      <div class="btn-stack">
-        <button type="button" class="btn btn-primary" id="btn-close-history-modal">Fechar</button>
+      <div class="history-modal-actions">
+        <button type="button" class="btn btn-secondary" id="btn-history-full-table">
+          Ver Tabela Completa
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-close-history-modal">
+          Fechar
+        </button>
       </div>
     </div>
   </div>
@@ -311,6 +321,30 @@
         </button>
         <button type="button" class="btn btn-danger" id="btn-confirm-exit">
           Sair da Partida
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO PARA APAGAR HISTÓRICO -->
+  <div
+    id="confirm-clear-history-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-clear-history-title"
+  >
+    <div class="modal-content modal-content--compact">
+      <h2 class="screen-title" id="confirm-clear-history-title">Apagar histórico?</h2>
+      <p class="confirm-modal__text" id="confirm-clear-history-text">
+        Todas as partidas salvas serão removidas permanentemente deste navegador. Essa ação não pode ser desfeita.
+      </p>
+      <div class="confirm-modal__actions">
+        <button type="button" class="btn btn-outline" id="btn-cancel-clear-history">
+          Cancelar
+        </button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-clear-history">
+          Apagar Tudo
         </button>
       </div>
     </div>

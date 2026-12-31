@@ -3,6 +3,8 @@
 
   window.BlitzApp = window.BlitzApp || {};
 
+   let selectedGame = null;
+
   const els = {
     container: document.getElementById("history-content"),
     btnBack: document.getElementById("btn-history-back"),
@@ -10,7 +12,13 @@
     modalTitle: document.getElementById("modal-title"),
     modalDate: document.getElementById("modal-date"),
     leaderboardList: document.getElementById("leaderboard-list"),
-    btnCloseModal: document.getElementById("btn-close-history-modal")
+    btnCloseModal: document.getElementById("btn-close-history-modal"),
+    btnHistoryFullTable: document.getElementById("btn-history-full-table"),
+    btnClearHistory: document.getElementById("btn-clear-history"),
+    confirmClearModal: document.getElementById("confirm-clear-history-modal"),
+    confirmClearText: document.getElementById("confirm-clear-history-text"),
+    btnCancelClear: document.getElementById("btn-cancel-clear-history"),
+    btnConfirmClear: document.getElementById("btn-confirm-clear-history"),
   };
 
   function openScreen() {
@@ -20,6 +28,10 @@
 
   function render() {
     const { state, escapeHtml } = window.BlitzApp;
+
+    if (els.btnClearHistory) {
+      els.btnClearHistory.hidden = state.history.length === 0;
+    };
 
     if (!els.container) return;
 
@@ -64,6 +76,8 @@
     const game = state.history.find((g) => g.id === gameId);
     if (!game) return;
 
+    selectedGame = game;
+
     els.modalTitle.textContent = "Placar Final";
     els.modalDate.textContent = game.date;
 
@@ -85,7 +99,95 @@
   }
 
   function closeModal() {
+    selectedGame = null;
     if (els.modal) els.modal.classList.remove("active");
+  }
+
+  function buildFullTableHtml(game) {
+    const { escapeHtml } = window.BlitzApp;
+
+    if (!game || !Array.isArray(game.players) || !Array.isArray(game.scores)) {
+      return "";
+    }
+
+    const headerCells = game.players.map((p) => `<th>${escapeHtml(p)}</th>`).join("");
+
+    let bodyRows = "";
+    for (let round = 1; round <= game.rounds; round++) {
+      const cells = game.players
+        .map((_, pIndex) => {
+          const val = game.scores[pIndex] ? game.scores[pIndex][round - 1] ?? 0 : 0;
+          return `<td>${val}</td>`;
+        })
+        .join("");
+      bodyRows += `<tr><td class="round-header">R${round}</td>${cells}</tr>`;
+    }
+
+    const totalCells = game.players
+      .map((_, pIndex) => {
+        const playerScores = game.scores[pIndex] || [];
+        const total = playerScores.reduce((sum, s) => sum + (Number(s) || 0), 0);
+        return `<td class="total-cell">${total}</td>`;
+      })
+      .join("");
+
+    return `
+      <h3 class="history-detail-section-title">Tabela Completa por Rodada</h3>
+      <div class="history-table-wrap">
+        <table class="game-table">
+          <thead>
+            <tr>
+              <th>Rodada</th>
+              ${headerCells}
+            </tr>
+          </thead>
+          <tbody>
+            ${bodyRows}
+            <tr>
+              <td class="total-label">Total</td>
+              ${totalCells}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function openClearModal() {
+    const { state } = window.BlitzApp;
+    if (!els.confirmClearModal || state.history.length === 0) return;
+
+    if (els.confirmClearText) {
+      const count = state.history.length;
+      const label = count === 1 ? "1 partida salva será removida" : `${count} partidas salvas serão removidas`;
+      els.confirmClearText.textContent = `${label} permanentemente deste navegador. Essa ação não pode ser desfeita.`;
+    }
+
+    els.confirmClearModal.classList.add("active");
+  }
+
+  function closeClearModal() {
+    if (!els.confirmClearModal) return;
+    els.confirmClearModal.classList.remove("active");
+  }
+
+  function clearAllHistory() {
+    const { state, storage, settings } = window.BlitzApp;
+
+    state.history = [];
+    if (storage && storage.clearHistory) {
+      storage.clearHistory();
+    }
+
+    closeClearModal();
+    if (typeof closeModal === "function") {
+      closeModal();
+    }
+    render();
+
+    if (settings && settings.showToast) {
+      settings.showToast("Histórico apagado.");
+    }
   }
 
   function init() {
@@ -100,13 +202,44 @@
         if (e.target === els.modal) closeModal();
       });
     }
+
+    // Carrega o histórico salvo ao iniciar o app
+    if (window.BlitzApp.storage && window.BlitzApp.storage.loadHistory) {
+      window.BlitzApp.state.history = window.BlitzApp.storage.loadHistory();
+    }
+
     render();
+
+    if (els.btnHistoryFullTable) {
+      els.btnHistoryFullTable.addEventListener("click", () => {
+        if (selectedGame && window.BlitzApp.game && window.BlitzApp.game.openFullTableModal) {
+          window.BlitzApp.game.openFullTableModal(selectedGame);
+        }
+      });
+    }
+
+    // Eventos do botão e modal de Apagar Histórico
+    if (els.btnClearHistory) {
+      els.btnClearHistory.addEventListener("click", openClearModal);
+    }
+    if (els.btnCancelClear) {
+      els.btnCancelClear.addEventListener("click", closeClearModal);
+    }
+    if (els.btnConfirmClear) {
+      els.btnConfirmClear.addEventListener("click", clearAllHistory);
+    }
+    if (els.confirmClearModal) {
+      els.confirmClearModal.addEventListener("click", (e) => {
+        if (e.target === els.confirmClearModal) closeClearModal();
+      });
+    }
   }
 
   window.BlitzApp.history = {
     init,
     render,
     openScreen,
-    closeModal
+    closeModal,
+    closeClearModal,
   };
 })();
