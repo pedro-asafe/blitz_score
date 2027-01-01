@@ -470,6 +470,18 @@
     if (window.BlitzApp.intro && window.BlitzApp.intro.applyAnimationMode) {
       window.BlitzApp.intro.applyAnimationMode();
     }
+
+    const THEME_BAR_COLORS = {
+      light: "#ffffff",
+      paper: "#faf5ea",
+      green: "#0d311e",
+      dark: "#121822"
+    };
+
+    const metaTheme = document.getElementById("meta-theme-color");
+    if (metaTheme) {
+      metaTheme.setAttribute("content", THEME_BAR_COLORS[theme] || "#ffffff");
+    }
   }
 
   function persistSettings() {
